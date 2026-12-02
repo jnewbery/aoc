@@ -12,6 +12,7 @@ PUZZLES: dict[int, int] = {
     2023: 25,
     2024: 25,
     2025: 12,
+    2026: 12,
 }
 
 FIRST_YEAR = min(PUZZLES.keys())
