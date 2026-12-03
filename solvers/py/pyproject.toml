@@ -10,11 +10,6 @@ dependencies = [
     "networkx>=3.6.1",
 ]
 
-[tool.black]
-line-length = 120
-
-[tool.isort]
-profile = "black"
-
 [tool.ruff]
-fix=true
+# Use the workspace root's ruff settings.
+extend = "../../pyproject.toml"

@@ -30,3 +30,16 @@ profile = "black"
 
 [tool.ruff]
 fix=true
+line-length = 120
+
+[tool.poe.tasks]
+lint = { cmd = "ruff check", help = "Lint with ruff" }
+format = { cmd = "ruff format", help = "Format with ruff" }
+typecheck = { cmd = "ty check", help = "Type check with ty" }
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.49.0",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+]
