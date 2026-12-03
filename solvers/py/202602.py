@@ -1,5 +1,6 @@
 from utils import exit_not_implemented
 from itertools import pairwise
+from collections import Counter
 
 COLORS = "roygbv"
 
@@ -11,6 +12,6 @@ def part1(ll: list[str]) -> str:
     return str(sum(steps))
 
 def part2(ll: list[str]) -> str:
-    exit_not_implemented()
-    del ll
+    c = Counter(ll[0])
+    print(c)
     return ""
