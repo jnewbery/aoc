@@ -34,11 +34,22 @@ class EXIT_CODES(enum.Enum):
     NOT_IMPLEMENTED = 38
     NO_INPUT = 39
 
-def get_solution(year: int, day: int, part: int, test: bool) -> str:
+@cache
+def load_solutions(year: int, test: bool) -> list[str]:
+    """Return the lines of a year's solutions file, or [] if it doesn't exist."""
     file_path = SOLUTIONS_DIR / ('test' if test else 'full') / f"{year}.txt"
-    with open(file_path, "r") as f:
-        line_num = (day - 1) * 2 + (part - 1)
-        return f.readlines()[line_num].strip()
+    try:
+        return [line.strip() for line in file_path.read_text().splitlines()]
+    except FileNotFoundError:
+        return []
+
+def get_solution(year: int, day: int, part: int, test: bool) -> str | None:
+    """Return the recorded solution for a part, or None if it hasn't been recorded."""
+    lines = load_solutions(year, test)
+    line_num = (day - 1) * 2 + (part - 1)
+    if line_num >= len(lines) or not lines[line_num]:
+        return None
+    return lines[line_num]
 
 def execute_solver_iterations(day_execution: DayExecution, part_number: int, part_execution: PartExecution) -> None:
     """Run a part solver multiple times, updating part_execution in place."""
@@ -62,10 +73,9 @@ def execute_solver_iterations(day_execution: DayExecution, part_number: int, par
 
         # Validate once, on the first successful iteration.
         if part_execution.result in {Result.UNEXECUTED, Result.SUCCESS}:
-            try:
-                actual_sol = get_solution(day_execution.year, day_execution.day, part_number, day_execution.test)
-                part_execution.expected_solution = actual_sol
-            except KeyError:
+            actual_sol = get_solution(day_execution.year, day_execution.day, part_number, day_execution.test)
+            part_execution.expected_solution = actual_sol
+            if actual_sol is None:
                 part_execution.result = Result.INCONCLUSIVE
                 break
 
