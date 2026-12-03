@@ -1,5 +1,6 @@
 import argparse
 import datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -7,6 +8,9 @@ from aoc.paths import CONFIG_DIR, INPUTS_DIR
 from aoc.utils import PUZZLES, iter_year_days
 
 BASE_URL = "https://adventofcode.com/"
+
+# Puzzles unlock at midnight US Eastern time on each day of December.
+RELEASE_TZ = ZoneInfo("America/New_York")
 
 
 class FetchError(Exception):
@@ -22,6 +26,12 @@ def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
     return resp.text
 
 
+def is_released(year: int, day: int, now: datetime.datetime | None = None) -> bool:
+    """Whether the puzzle for the given year and day has been released."""
+    release = datetime.datetime(year, 12, day, tzinfo=RELEASE_TZ)
+    return (now or datetime.datetime.now(RELEASE_TZ)) >= release
+
+
 def _main(in_year: int | None, in_day: int | None, overwrite: bool):
     cookies = {}
     with open(CONFIG_DIR / "cookie.txt") as f:
@@ -30,7 +40,6 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
             key, value = cookie_pair.split("=")
             cookies[key] = value
 
-    today = datetime.datetime.now()
     if in_year and in_year not in PUZZLES:
         raise ValueError(f"Year must be one of {sorted(PUZZLES.keys())}")
     if in_day is not None:
@@ -44,7 +53,7 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
         if in_day and day != in_day:
             continue
 
-        if year == today.year and day > today.day:
+        if not is_released(year, day):
             print(f"Skipping input for {year} day {day} - it's in the future")
             continue
         # Be considerate of the server - request inputs serially
