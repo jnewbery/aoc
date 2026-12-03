@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
-
 import argparse
 import requests
-from pathlib import Path
 import datetime
-from lib.utils import DAYS_IN_YEAR, FIRST_YEAR
+from aoc.paths import SOLUTIONS_DIR
+from aoc.utils import DAYS_IN_YEAR, FIRST_YEAR
 
 BASE_URL = "http://adventofcode.com/"
 
@@ -35,7 +33,7 @@ def _main(year: int | None, day: int | None, test: bool):
     if day < 1 or day > DAYS_IN_YEAR:
         raise ValueError(f"Day must be between 1 and {DAYS_IN_YEAR}")
 
-    solutions_file = Path(__file__).parent / "solutions" / f"{'test' if test else 'full'}/{year}.txt"
+    solutions_file = SOLUTIONS_DIR / ('test' if test else 'full') / f"{year}.txt"
     new_solutions_file = solutions_file.parent / f"{year}.txt.new"
 
     with open(solutions_file) as f:
@@ -61,11 +59,10 @@ def _main(year: int | None, day: int | None, test: bool):
     # Move the new file to the old file
     new_solutions_file.rename(solutions_file)
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument('--year', '-y', type=int, default=None, help='Year of the advent of code')
     parser.add_argument('--day', '-d', type=int, default=None, help='Day of the advent of code')
     parser.add_argument('--test', '-t', action='store_true', default=False, help='Whether to add the test solution. Defaults to False')
-    args = parser.parse_args()
 
+def main(args: argparse.Namespace) -> None:
     _main(args.year, args.day, args.test)

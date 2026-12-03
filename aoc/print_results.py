@@ -1,14 +1,13 @@
-#!/usr/bin/env python3
 import argparse
 import json
 import sys
-from lib.display import add_display_arguments, print_grid_results, print_table_results
-from lib.results import (
+from aoc.display import add_display_arguments, print_grid_results, print_table_results
+from aoc.paths import RESULTS_DIR
+from aoc.results import (
     DayExecution,
     PARTS,
     PartExecution,
     Result,
-    RESULTS_DIR,
     DisplayFormat,
     Implementation,
     Order,
@@ -79,11 +78,11 @@ def load_results(puzzles: str, parts: list[int], test: bool) -> list[DayExecutio
     return list(results.values())
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     add_display_arguments(parser)
-    args = parser.parse_args()
 
+
+def main(args: argparse.Namespace) -> None:
     parts = [int(args.puzzles[6])] if len(args.puzzles) == 7 else PARTS
     results = load_results(args.puzzles, parts, args.test)
 
@@ -95,7 +94,3 @@ def main() -> None:
         print_grid_results(results)
     else:
         print_table_results(results, args.order)
-
-
-if __name__ == "__main__":
-    main()

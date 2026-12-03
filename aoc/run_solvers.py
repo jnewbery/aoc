@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import sys
 from functools import cache
 import argparse
@@ -9,17 +8,17 @@ from pathlib import Path
 from subprocess import run
 from contextlib import nullcontext
 import tomllib
-from lib.display import add_display_arguments, print_grid_results, print_table_results
-from lib.results import (
+from aoc.display import add_display_arguments, print_grid_results, print_table_results
+from aoc.paths import CONFIG_DIR, RESULTS_DIR, SOLUTIONS_DIR, SOLVERS_DIR
+from aoc.results import (
     DisplayFormat,
     Implementation,
     PARTS,
     Result,
-    RESULTS_DIR,
     DayExecution,
     PartExecution,
 )
-from lib.utils import iter_year_days
+from aoc.utils import iter_year_days
 from rich.progress import (
     BarColumn,
     Progress,
@@ -36,7 +35,7 @@ class EXIT_CODES(enum.Enum):
     NO_INPUT = 39
 
 def get_solution(year: int, day: int, part: int, test: bool) -> str:
-    file_path = Path(__file__).resolve().parent.joinpath(f"solutions/{'test' if test else 'full'}/{year}.txt")
+    file_path = SOLUTIONS_DIR / ('test' if test else 'full') / f"{year}.txt"
     with open(file_path, "r") as f:
         line_num = (day - 1) * 2 + (part - 1)
         return f.readlines()[line_num].strip()
@@ -105,7 +104,7 @@ def run_solver(day_execution: DayExecution, progress: Progress | None = None, pr
 @cache
 def get_manifest() -> dict[tuple[int, int], Implementation]:
     manifest: dict[tuple[int, int], Implementation] = {}
-    manifest_path = Path(__file__).resolve().parent.joinpath(".config/manifest.toml")
+    manifest_path = CONFIG_DIR / "manifest.toml"
     with open(manifest_path, "rb") as f:
         t = tomllib.load(f)
     for year, day in iter_year_days():
@@ -123,7 +122,7 @@ def get_implementation(implementation: Implementation, year: int, day: int) -> I
 def build_solvers(implementations: set[Implementation]) -> None:
     """Run solvers/<lang>/build.sh for each implementation that has one. Exit if a build fails."""
     for implementation in sorted(implementations - {Implementation.NONE}, key=lambda i: i.value):
-        build_script = Path(__file__).resolve().parent / "solvers" / implementation.value / "build.sh"
+        build_script = SOLVERS_DIR / implementation.value / "build.sh"
         if not build_script.exists():
             continue
         print(f"Building {implementation.display_name} solvers...", flush=True)
@@ -199,7 +198,7 @@ def run_solvers(implementation: Implementation, year_days: list[str], parts: lis
                 raise AssertionError("Implementation should not be MANIFEST at this point")
             else:
                 assert day_implementation in {Implementation.PYTHON, Implementation.RUST, Implementation.OCAML}
-                commands = [[f"{Path(__file__).parent}/solvers/{day_implementation.value}/run.sh", f"{year_day}{part}", "-v"] for part in parts]
+                commands = [[str(SOLVERS_DIR / day_implementation.value / "run.sh"), f"{year_day}{part}", "-v"] for part in parts]
                 if test:
                     for command in commands:
                         command.append("-t")
@@ -210,8 +209,7 @@ def run_solvers(implementation: Implementation, year_days: list[str], parts: lis
 
     return results
 
-def main():
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     add_display_arguments(parser)
     parser.add_argument(
         "--progress",
@@ -237,8 +235,8 @@ def main():
     )
     parser.add_argument("--build", action=argparse.BooleanOptionalAction, help="Build the solutions before running them", default=True)
 
-    args = parser.parse_args()
 
+def main(args: argparse.Namespace) -> None:
     all_days: list[str] = []
     for year, day in iter_year_days():
         all_days.append(f"{year}{day:02}")
@@ -258,6 +256,3 @@ def main():
         print_grid_results(results)
     else:
         print_table_results(results, args.order)
-
-if __name__ == "__main__":
-    main()

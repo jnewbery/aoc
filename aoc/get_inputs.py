@@ -1,11 +1,9 @@
-#!/usr/bin/env python3
-
 import argparse
 import requests
-from pathlib import Path
 import datetime
 
-from lib.utils import PUZZLES, iter_year_days
+from aoc.paths import CONFIG_DIR, INPUTS_DIR
+from aoc.utils import PUZZLES, iter_year_days
 
 BASE_URL = "http://adventofcode.com/"
 
@@ -19,7 +17,7 @@ def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
 
 def _main(in_year: int | None, in_day: int | None, overwrite: bool):
     cookies = {}
-    with open(".config/cookie.txt") as f:
+    with open(CONFIG_DIR / "cookie.txt") as f:
         cookie_str = f.read().strip()
         for cookie_pair in cookie_str.split("; "):
             key, value = cookie_pair.split("=")
@@ -39,7 +37,7 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
             print(f"Skipping input for {year} day {day} - it's in the future")
             continue
         # Be considerate of the server - request inputs serially
-        input_file = Path(f"inputs/full/{year}{day:02}.txt")
+        input_file = INPUTS_DIR / "full" / f"{year}{day:02}.txt"
 
         if input_file.exists() and not overwrite:
             print(f"Input file for {year} day {day} already exists")
@@ -59,11 +57,10 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
             f.write(input_text)
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
+def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument('--year', '-y', type=int, default=None, help='Year of the advent of code')
     parser.add_argument('--day', '-d', type=int, default=None, help='Day of the advent of code')
     parser.add_argument('--overwrite', '-o', action='store_true', default=False, help='Overwrite the input file if it exists')
-    args = parser.parse_args()
 
+def main(args: argparse.Namespace) -> None:
     _main(args.year, args.day, args.overwrite)
