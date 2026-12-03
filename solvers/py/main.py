@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 import argparse
-import enum
 import importlib
+import inspect
 import json
 import os
 import sys
 import time
 from pathlib import Path
 
-class EXIT_CODES(enum.Enum):
-    SUCCESS = 0
-    NOT_IMPLEMENTED = 38
-    NO_INPUT = 39
+from utils import EXIT_CODES
 
 def get_puzzle_input(puzzle: str, test: bool) -> list[str]:
     if test:
@@ -37,15 +34,14 @@ def main(args: argparse.Namespace) -> None:
 
     puzzle_input = get_puzzle_input(puzzle, args.test)
     solver = importlib.import_module(puzzle[:6])
-    start = time.time_ns()
     func = getattr(solver, f"part{puzzle[6]}")
+    # Older solvers don't take an args parameter: only pass it to those that do.
+    kwargs = {"args": args} if "args" in inspect.signature(func).parameters else {}
+    start = time.time_ns()
     try:
-        sol = func(puzzle_input, args=args)
+        sol = func(puzzle_input, **kwargs)
     except NotImplementedError:
         sys.exit(EXIT_CODES.NOT_IMPLEMENTED.value)
-    except TypeError:
-        # Backwards compatibility: older solvers may not accept args or visualize yet.
-        sol = func(puzzle_input)
 
     execution_time = time.time_ns() - start
     if args.verbose:
