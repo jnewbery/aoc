@@ -1,5 +1,4 @@
 .envrc
 __pycache__/
-.aider*
 results/
 .DS_Store
