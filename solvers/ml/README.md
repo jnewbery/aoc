@@ -20,8 +20,6 @@ To build the solutions, run:
 - [`ppx_blob`](https://opam.ocaml.org/packages/ppx_blob/)
   - `opam install ppx_blob`
 
-Cargo will install other dependencies as needed.
-
 ## Execution
 
 To run a solver for a particular day, run:
