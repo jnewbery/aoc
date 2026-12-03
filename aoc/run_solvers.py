@@ -12,6 +12,7 @@ from subprocess import run
 from rich.progress import (
     BarColumn,
     Progress,
+    TaskID,
     TaskProgressColumn,
     TextColumn,
     TimeElapsedColumn,
@@ -100,7 +101,9 @@ def execute_solver_iterations(day_execution: DayExecution, part_number: int, par
         part_execution.execution_time_micro_seconds = int(sum(timings) / len(timings))
 
 
-def run_solver(day_execution: DayExecution, progress: Progress | None = None, progress_task: int | None = None) -> None:
+def run_solver(
+    day_execution: DayExecution, progress: Progress | None = None, progress_task: TaskID | None = None
+) -> None:
     for part_number, part_execution in day_execution.parts.items():
         part_execution.iterations = day_execution.iterations
         if day_execution.implementation == Implementation.NONE:
