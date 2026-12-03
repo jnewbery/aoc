@@ -4,7 +4,7 @@ import datetime
 from aoc.paths import SOLUTIONS_DIR
 from aoc.utils import DAYS_IN_YEAR, FIRST_YEAR
 
-BASE_URL = "http://adventofcode.com/"
+BASE_URL = "https://adventofcode.com/"
 
 THIS_YEAR = datetime.date.today().year
 

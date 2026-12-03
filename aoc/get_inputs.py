@@ -5,7 +5,7 @@ import datetime
 from aoc.paths import CONFIG_DIR, INPUTS_DIR
 from aoc.utils import PUZZLES, iter_year_days
 
-BASE_URL = "http://adventofcode.com/"
+BASE_URL = "https://adventofcode.com/"
 
 def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
     url = f'{BASE_URL}{year}/day/{day}/input'
