@@ -1,0 +1,5 @@
+# Commits for git blame to skip: bulk formatting changes with no behaviour change.
+# Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once to use it locally.
+
+# Format all Python files with ruff
+9d605799cea88880cc333e9b14ff6b668c45981f
