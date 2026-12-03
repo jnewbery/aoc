@@ -1,4 +1,4 @@
-from typing import Generator
+from collections.abc import Generator
 
 PUZZLES: dict[int, int] = {
     2015: 25,
@@ -19,7 +19,7 @@ FIRST_YEAR = min(PUZZLES.keys())
 DAYS_IN_YEAR = max(PUZZLES.values())
 
 
-def iter_year_days() -> Generator[tuple[int, int], None, None]:
+def iter_year_days() -> Generator[tuple[int, int]]:
     """Return an ordered iterator of (year, day) combinations."""
     for year, no_puzzles in PUZZLES.items():
         for day in range(1, no_puzzles + 1):

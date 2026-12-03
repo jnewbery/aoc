@@ -61,15 +61,15 @@ class PartExecution:
         elif self.result == Result.FAILURE:
             return f"[red]{self.solution}[/red]"
         elif self.result == Result.INCONCLUSIVE:
-            return f"[yellow]Inconclusive[/yellow]"
+            return "[yellow]Inconclusive[/yellow]"
         elif self.result == Result.NOT_IMPLEMENTED:
-            return f"[blue]Not Implemented[/blue]"
+            return "[blue]Not Implemented[/blue]"
         elif self.result == Result.NO_INPUT:
-            return f"[blue]No Input[/blue]"
+            return "[blue]No Input[/blue]"
         elif self.result == Result.BAD_OUTPUT:
-            return f"[red]Bad Output[/red]"
+            return "[red]Bad Output[/red]"
         else:
-            return f"[blue]Unexecuted[/blue]"
+            return "[blue]Unexecuted[/blue]"
 
 
 @dataclass

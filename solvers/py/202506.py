@@ -4,10 +4,10 @@ from math import prod
 def part1(ll: list[str]) -> str:
     operators = ll.pop(-1).split()
     rows = [[int(e) for e in l.split()] for l in ll]
-    elements = zip(*rows)
+    columns = zip(*rows)
 
     ret = 0
-    for i, elements in enumerate(elements):
+    for i, elements in enumerate(columns):
         if operators[i] == "+":
             ret += sum(elements)
             # print(operators[i], elements, sum(elements))

@@ -1,10 +1,11 @@
 import re
-from itertools import chain, combinations
 from functools import reduce
+from itertools import chain, combinations
 from operator import xor
+
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import milp, LinearConstraint, Bounds
+from scipy.optimize import Bounds, LinearConstraint, milp
 
 
 def part1(ll: list[str]) -> str:
@@ -89,6 +90,6 @@ def part2(ll: list[str]) -> str:
             integrality=integrality,
         )
 
-        ret += int(round(res.fun))
+        ret += round(res.fun)
 
     return str(ret)

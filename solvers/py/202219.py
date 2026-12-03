@@ -1,9 +1,10 @@
 # TODO: change this to use DFS and pruning of branches. See git log for commit
 # 41ba4299 for more details.
-from utils import get_numbers
 import enum
 from dataclasses import dataclass, replace
 from itertools import islice
+
+from utils import get_numbers
 
 
 class Action(enum.Enum):
@@ -98,7 +99,6 @@ def _apply_action(inv: Inventory, blueprint: Blueprint, act: Action) -> Inventor
             new_inv.geo_bots += 1
             new_inv.ore -= blueprint.geo_bot_ore_cost
             new_inv.obs -= blueprint.geo_bot_obs_cost
-            pass
     return new_inv
 
 

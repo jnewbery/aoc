@@ -1,7 +1,7 @@
-from typing import Generator
+from collections.abc import Generator
 
 
-def head_generator(ll: list[str]) -> Generator[list[int], None, None]:
+def head_generator(ll: list[str]) -> Generator[list[int]]:
     h = [0, 0]
     for l in ll:
         direction, repeat = l.split()
@@ -20,7 +20,7 @@ def head_generator(ll: list[str]) -> Generator[list[int], None, None]:
 
 def solve(ll: list[str], tail_len):
     tail = [[0, 0] for _ in range(tail_len + 1)]
-    t_visited = set([tuple(tail[-1])])
+    t_visited = {tuple(tail[-1])}
     for h in head_generator(ll):
         tail[0] = h
         for i in range(1, len(tail)):

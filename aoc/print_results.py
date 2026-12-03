@@ -1,16 +1,16 @@
 import argparse
 import json
 import sys
+
 from aoc.display import add_display_arguments, print_grid_results, print_table_results
 from aoc.paths import RESULTS_DIR
 from aoc.results import (
-    DayExecution,
     PARTS,
-    PartExecution,
-    Result,
+    DayExecution,
     DisplayFormat,
     Implementation,
-    Order,
+    PartExecution,
+    Result,
 )
 
 
@@ -45,7 +45,7 @@ def load_results(puzzles: str, parts: list[int], test: bool) -> list[DayExecutio
 
         try:
             implementation = Implementation(data.get("implementation"))
-        except Exception:
+        except ValueError:
             implementation = Implementation.NONE
 
         key = (year, day, has_test_suffix)
@@ -63,7 +63,7 @@ def load_results(puzzles: str, parts: list[int], test: bool) -> list[DayExecutio
 
         try:
             result_enum = Result(data.get("result"))
-        except Exception:
+        except ValueError:
             result_enum = Result.UNEXECUTED
 
         results[key].parts[part] = PartExecution(

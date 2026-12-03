@@ -1,5 +1,5 @@
-import re
 import itertools
+import re
 
 
 def distance(a, b):
@@ -14,9 +14,7 @@ def get_sensor_beacon_radius(ll):
 
 
 def row_cover(row, sensor, beacon, radius):
-    if abs(sensor[1] - row) > radius:
-        return []
-    elif sensor[0] == beacon[0] and beacon[1] == row:
+    if abs(sensor[1] - row) > radius or sensor[0] == beacon[0] and beacon[1] == row:
         return []
     low_x = sensor[0] - (radius - abs(sensor[1] - row))
     high_x = sensor[0] + (radius - abs(sensor[1] - row))
@@ -89,8 +87,7 @@ def part2(ll: list[str]) -> str:
     # The solution coordinate must lie on the intersection of an "a" line and a "b" line
     for a, b in itertools.product(acoeffs, bcoeffs):
         p = ((b - a) // 2, (a + b) // 2)
-        if all(0 < c and c < MAX_X for c in p):
-            if all(distance(p, sbr[0]) > sbr[2] for sbr in sbrs):
-                return str(tuning_freq(p))
+        if all(0 < c < MAX_X for c in p) and all(distance(p, sbr[0]) > sbr[2] for sbr in sbrs):
+            return str(tuning_freq(p))
 
     assert False, "No solution found"

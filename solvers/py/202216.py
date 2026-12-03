@@ -1,9 +1,10 @@
-import networkx as nx
-import matplotlib.pyplot as plt
-from pathlib import Path
 from collections import defaultdict
+from collections.abc import Generator
 from itertools import product
-from typing import Generator
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import networkx as nx
 
 _INF = 100  # May as well be infinity for distances in this graph
 _STARTING_VALVE = "AA"
@@ -49,7 +50,7 @@ def _print_distances(distances: dict[str, dict[str, int]]) -> None:
 
     mat = np.array([[distances[i][j] for j in distances] for i in distances])
     np.set_printoptions(linewidth=200, suppress=True)
-    print([i for i in distances.keys()])
+    print([i for i in distances])
     print(mat)
 
 
@@ -60,7 +61,7 @@ def _dfs(
     distance_left: int,
     distances: dict[str, dict[str, int]],
     weights: dict[str, int],
-) -> Generator[list[tuple[str, int]], None, None]:
+) -> Generator[list[tuple[str, int]]]:
     # print(from_valve, path, candidates, distance_left)
     # TODO: pruning to avoid exploring bad branches
     reachable = {c for c in candidates if distances[from_valve][c] + 1 < distance_left and c != from_valve}
@@ -132,8 +133,7 @@ def _get_distances(valves: dict[str, int], tunnels: dict[str, dict[str, int]]) -
 
     # Run the FW algorithm
     for k, i, j in product(valves.keys(), valves.keys(), valves.keys()):
-        if distances[i][j] > distances[i][k] + distances[k][j]:
-            distances[i][j] = distances[i][k] + distances[k][j]
+        distances[i][j] = min(distances[i][j], distances[i][k] + distances[k][j])
     # _print_distances(distances)
 
     return distances

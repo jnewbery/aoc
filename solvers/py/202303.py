@@ -1,4 +1,5 @@
-import math, re
+import math
+import re
 
 DIGITS = [str(i) for i in range(10)]
 

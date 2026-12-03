@@ -1,6 +1,7 @@
 import argparse
-import requests
 import datetime
+
+import requests
 
 from aoc.paths import CONFIG_DIR, INPUTS_DIR
 from aoc.utils import PUZZLES, iter_year_days
@@ -8,11 +9,15 @@ from aoc.utils import PUZZLES, iter_year_days
 BASE_URL = "https://adventofcode.com/"
 
 
+class FetchError(Exception):
+    """The server refused a request for a puzzle input."""
+
+
 def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
     url = f"{BASE_URL}{year}/day/{day}/input"
     resp = requests.get(url, cookies=cookie)
     if resp.status_code != 200:
-        raise Exception(f"Failed to get input for {year} day {day}. {resp.status_code}: {resp.text}")
+        raise FetchError(f"Failed to get input for {year} day {day}. {resp.status_code}: {resp.text}")
 
     return resp.text
 
@@ -47,7 +52,7 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
 
         try:
             input_text = get_input(year, day, cookies)
-        except Exception as e:
+        except (FetchError, requests.RequestException) as e:
             print(e)
             continue
 

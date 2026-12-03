@@ -1,5 +1,5 @@
-from functools import cache
 import itertools
+from functools import cache
 
 NUMERIC_KEYPAD: dict[str, tuple[int, int]] = {}
 for i in range(1, 10):

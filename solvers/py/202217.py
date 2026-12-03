@@ -71,16 +71,16 @@ def _solve(ll: list[str], num_rocks: int) -> str:
             next_wind = winds[j % len(winds)]
             j += 1
             next_rock_pos = _move_rock(rock, next_wind)
-            if any((cell[0] < 0 or cell[0] >= 7 for cell in next_rock_pos)):
-                pass
-            elif any((cell in stopped_rocks for cell in next_rock_pos)):
+            if any(cell[0] < 0 or cell[0] >= 7 for cell in next_rock_pos) or any(
+                cell in stopped_rocks for cell in next_rock_pos
+            ):
                 pass
             else:
                 rock = next_rock_pos
 
             # Move rock down
             next_rock_pos = _move_rock(rock, (0, -1))
-            if any((cell in stopped_rocks for cell in next_rock_pos)) or any((y == 1 for _, y in rock)):
+            if any(cell in stopped_rocks for cell in next_rock_pos) or any((y == 1 for _, y in rock)):
                 # Rock has landed
                 break
             else:

@@ -1,7 +1,9 @@
 from collections import deque
+from itertools import pairwise
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import ListedColormap
 
 
@@ -44,7 +46,7 @@ def flood_fill(
 def create_borders(coordinates: list[tuple[int, int]]) -> set[tuple[int, int]]:
     borders = set()
     complete = coordinates + [coordinates[0]]
-    for c1, c2 in zip(complete, complete[1:]):
+    for c1, c2 in pairwise(complete):
         borders |= span(c1, c2)
     return borders
 

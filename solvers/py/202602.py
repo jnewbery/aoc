@@ -1,6 +1,5 @@
-from utils import exit_not_implemented
-from itertools import pairwise
 from collections import Counter
+from itertools import pairwise
 
 COLORS = "roygbv"
 

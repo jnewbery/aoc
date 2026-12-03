@@ -69,10 +69,11 @@ def part2(ll: list[str]) -> str:
 
     bad_gates: set[str] = set()
     for gate in gates:
-        if gate.output[0] == "z" and not (gate.output == "z45" or gate.operation == "XOR"):
-            bad_gates.add(gate.output)
-        elif gate.operation == "XOR" and not (
-            gate.inputs[0][0] == "x" or gate.inputs[1][0] == "x" or gate.output[0] == "z"
+        if (
+            gate.output[0] == "z"
+            and not (gate.output == "z45" or gate.operation == "XOR")
+            or gate.operation == "XOR"
+            and not (gate.inputs[0][0] == "x" or gate.inputs[1][0] == "x" or gate.output[0] == "z")
         ):
             bad_gates.add(gate.output)
         if gate.operation == "AND" and "x00" not in (gate.inputs[0], gate.inputs[1]):

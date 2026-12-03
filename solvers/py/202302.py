@@ -1,5 +1,5 @@
-from dataclasses import dataclass
 import functools
+from dataclasses import dataclass
 
 
 @dataclass
@@ -8,11 +8,11 @@ class Hand:
     green: int = 0
     blue: int = 0
 
-    def contains(self, other: "Hand") -> bool:
+    def contains(self, other: Hand) -> bool:
         return self.red >= other.red and self.green >= other.green and self.blue >= other.blue
 
     @classmethod
-    def from_txt(cls, line: str) -> "Hand":
+    def from_txt(cls, line: str) -> Hand:
         red, green, blue = 0, 0, 0
         cubes_strs = line.split(",")
         for color_str in cubes_strs:
@@ -25,7 +25,7 @@ class Hand:
                 blue = int(num)
         return cls(red, green, blue)
 
-    def merge(self, other: "Hand") -> "Hand":
+    def merge(self, other: Hand) -> Hand:
         return Hand(max(self.red, other.red), max(self.green, other.green), max(self.blue, other.blue))
 
     def power(self) -> int:

@@ -1,21 +1,10 @@
 import argparse
-import requests
 import datetime
+
 from aoc.paths import SOLUTIONS_DIR
 from aoc.utils import DAYS_IN_YEAR, FIRST_YEAR
 
-BASE_URL = "https://adventofcode.com/"
-
 THIS_YEAR = datetime.date.today().year
-
-
-def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
-    url = f"{BASE_URL}{year}/day/{day}/input"
-    resp = requests.get(url, cookies=cookie)
-    if resp.status_code != 200:
-        raise Exception(f"Failed to get input for {year} day {day}. {resp.status_code}: {resp.text}")
-
-    return resp.text
 
 
 def _main(year: int | None, day: int | None, test: bool):

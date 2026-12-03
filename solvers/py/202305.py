@@ -1,6 +1,8 @@
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable, Self
-from utils import get_numbers, exit_not_implemented
+from typing import Self
+
+from utils import exit_not_implemented, get_numbers
 
 
 @dataclass

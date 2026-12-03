@@ -1,24 +1,14 @@
-import sys
-from functools import cache
 import argparse
-from datetime import datetime
 import enum
 import json
+import sys
+import tomllib
+from contextlib import nullcontext
+from datetime import datetime
+from functools import cache
 from pathlib import Path
 from subprocess import run
-from contextlib import nullcontext
-import tomllib
-from aoc.display import add_display_arguments, print_grid_results, print_table_results
-from aoc.paths import CONFIG_DIR, RESULTS_DIR, SOLUTIONS_DIR, SOLVERS_DIR
-from aoc.results import (
-    DisplayFormat,
-    Implementation,
-    PARTS,
-    Result,
-    DayExecution,
-    PartExecution,
-)
-from aoc.utils import iter_year_days
+
 from rich.progress import (
     BarColumn,
     Progress,
@@ -27,6 +17,18 @@ from rich.progress import (
     TimeElapsedColumn,
     TimeRemainingColumn,
 )
+
+from aoc.display import add_display_arguments, print_grid_results, print_table_results
+from aoc.paths import CONFIG_DIR, RESULTS_DIR, SOLUTIONS_DIR, SOLVERS_DIR
+from aoc.results import (
+    PARTS,
+    DayExecution,
+    DisplayFormat,
+    Implementation,
+    PartExecution,
+    Result,
+)
+from aoc.utils import iter_year_days
 
 
 class EXIT_CODES(enum.Enum):
@@ -59,7 +61,7 @@ def execute_solver_iterations(day_execution: DayExecution, part_number: int, par
     """Run a part solver multiple times, updating part_execution in place."""
     timings: list[int] = []
     for _ in range(part_execution.iterations):
-        script_output = run(part_execution.command, capture_output=True, text=True)
+        script_output = run(part_execution.command, capture_output=True, text=True, check=False)
 
         if script_output.returncode == EXIT_CODES.NOT_IMPLEMENTED.value:
             part_execution.result = Result.NOT_IMPLEMENTED
@@ -146,7 +148,7 @@ def build_solvers(implementations: set[Implementation]) -> None:
         if not build_script.exists():
             continue
         print(f"Building {implementation.display_name} solvers...", flush=True)
-        if run([build_script]).returncode != 0:
+        if run([build_script], check=False).returncode != 0:
             print(f"{implementation.display_name} build failed")
             sys.exit(1)
 

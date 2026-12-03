@@ -1,5 +1,5 @@
-from functools import reduce, partial
 import operator
+from functools import partial, reduce
 
 
 class Monkey:

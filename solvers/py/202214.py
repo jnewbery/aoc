@@ -1,9 +1,8 @@
-from typing import Generator
-
+from collections.abc import Generator
 from itertools import count
 
 
-def get_pairs(ll) -> Generator[tuple[tuple[int, int], tuple[int, int]], None, None]:
+def get_pairs(ll) -> Generator[tuple[tuple[int, int], tuple[int, int]]]:
     for l in ll:
         coords = l.split(" -> ")
         int_coords: list[tuple[int, int]] = []

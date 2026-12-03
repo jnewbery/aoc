@@ -47,9 +47,9 @@ class Node:
 
 
 def part1(ll: list[str]) -> str:
-    normed_lines = list([map(norm1, l) for l in ll])
+    normed_lines = [map(norm1, l) for l in ll]
     line_len = len(ll[0])
-    columns = list(sum(l) for l in zip(*normed_lines))
+    columns = [sum(l) for l in zip(*normed_lines)]
     gamma_list = list(map(norm2, columns))
 
     gamma = 0

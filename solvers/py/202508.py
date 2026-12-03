@@ -62,7 +62,7 @@ def part1(ll: list[str]) -> str:
                 relay_to_circuit[k] = relay_to_circuit[j]
 
     circuit_id_to_len = {id(c): len(c) for c in relay_to_circuit.values()}
-    lens = list(reversed(sorted(circuit_id_to_len.values())))
+    lens = sorted(circuit_id_to_len.values(), reverse=True)
     return str(lens[0] * lens[1] * lens[2])
 
 

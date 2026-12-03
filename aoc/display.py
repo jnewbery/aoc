@@ -1,17 +1,19 @@
 from argparse import ArgumentParser
 from itertools import groupby
 from operator import attrgetter
+
 from rich import box
 from rich.columns import Columns
 from rich.console import Console, Group
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
+
 from .results import (
+    PARTS,
     DisplayFormat,
     Order,
     Result,
-    PARTS,
     aggregate_total_time,
     format_execution_time,
 )
@@ -52,10 +54,10 @@ def print_year_results(year: int, results, order: Order, console: Console) -> No
         row = [f"Day {result.day}"]
         row.append(f"{result.implementation.display_name}")
         if part1s:
-            row.append(part1.result_str if part1 else f"[bold blue]Unexecuted")
+            row.append(part1.result_str if part1 else "[bold blue]Unexecuted")
             row.append(f"[italic green]{format_execution_time(part1.execution_time_micro_seconds)}" if part1 else "")
         if part2s:
-            row.append(part2.result_str if part2 else f"[bold blue]Unexecuted")
+            row.append(part2.result_str if part2 else "[bold blue]Unexecuted")
             row.append(f"[italic green]{format_execution_time(part2.execution_time_micro_seconds)}" if part2 else "")
         row.append(f"[italic green]{format_execution_time(result.total_execution_time)}")
         table.add_row(*row)
@@ -66,18 +68,18 @@ def print_year_results(year: int, results, order: Order, console: Console) -> No
         total_row = ["TOTAL", ""]
         if part1s:
             total_row.append(
-                f"[bold green]COMPLETE"
+                "[bold green]COMPLETE"
                 if all(result.result == Result.SUCCESS for result in part1s)
-                else f"[bold blue]INCOMPLETE"
+                else "[bold blue]INCOMPLETE"
             )
             total_row.append(
                 f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part1s if result.execution_time_micro_seconds is not None]))}"
             )
         if part2s:
             total_row.append(
-                f"[bold green]COMPLETE"
+                "[bold green]COMPLETE"
                 if all(result.result == Result.SUCCESS for result in part2s)
-                else f"[bold blue]INCOMPLETE"
+                else "[bold blue]INCOMPLETE"
             )
             total_row.append(
                 f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part2s if result.execution_time_micro_seconds is not None]))}"
