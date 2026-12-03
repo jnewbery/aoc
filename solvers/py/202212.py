@@ -1,5 +1,6 @@
 import itertools
 
+
 def adjacents(coord, grid):
     if (coord[0] - 1, coord[1]) in grid:
         yield (coord[0] - 1, coord[1])
@@ -10,6 +11,7 @@ def adjacents(coord, grid):
     if (coord[0], coord[1] + 1) in grid:
         yield (coord[0], coord[1] + 1)
 
+
 def solve(ll, part):
     heights = {}
     distances = [[]]
@@ -17,15 +19,15 @@ def solve(ll, part):
     goal = None
     for y, l in enumerate(ll):
         for x, c in enumerate(l):
-            if ord(c) >= ord('a') and ord(c) <= ord('z'):
-                if part == 1 or ord(c) >= ord('b'):
-                    heights[(x, y)] = ord(c) - ord('a')
-                elif part == 2 and ord(c) == ord('a'):
+            if ord(c) >= ord("a") and ord(c) <= ord("z"):
+                if part == 1 or ord(c) >= ord("b"):
+                    heights[(x, y)] = ord(c) - ord("a")
+                elif part == 2 and ord(c) == ord("a"):
                     distances[0] += [(x, y, 0)]
-            elif c == 'S':
+            elif c == "S":
                 distances[0] += [(x, y, 0)]
-            elif c == 'E':
-                heights[(x, y)] = ord('z') - ord('a')
+            elif c == "E":
+                heights[(x, y)] = ord("z") - ord("a")
                 goal = (x, y)
     assert goal is not None
 
@@ -45,8 +47,10 @@ def solve(ll, part):
 
             # print(distances)
 
+
 def part1(ll: list[str]) -> str:
     return str(solve(ll, 1))
+
 
 def part2(ll: list[str]) -> str:
     return str(solve(ll, 2))

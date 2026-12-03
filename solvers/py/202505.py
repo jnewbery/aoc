@@ -1,7 +1,7 @@
 def part1(ll: list[str]) -> str:
     fresh_ranges: list[tuple[int, int]] = []
     while (l := ll.pop(0)) != "":
-        start, end = [int(n) for n in l.split('-')]
+        start, end = [int(n) for n in l.split("-")]
         fresh_ranges.append((start, end))
     fresh_ranges.sort()
 
@@ -20,10 +20,11 @@ def part1(ll: list[str]) -> str:
 
     return str(len(fresh))
 
+
 def part2(ll: list[str]) -> str:
     fresh_ranges: list[tuple[int, int]] = []
     while (l := ll.pop(0)) != "":
-        start, end = [int(n) for n in l.split('-')]
+        start, end = [int(n) for n in l.split("-")]
         fresh_ranges.append((start, end))
     fresh_ranges.sort()
 

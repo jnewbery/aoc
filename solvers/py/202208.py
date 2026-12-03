@@ -1,5 +1,6 @@
 import itertools
 
+
 def construct_grid(ll):
     # Construct grid of (x,y,z) coordinates
     grid = []
@@ -13,6 +14,7 @@ def construct_grid(ll):
 
     return grid
 
+
 def visible(row):
     # Return set of all trees visible along a line of sight
     vis = set()
@@ -24,6 +26,7 @@ def visible(row):
 
     # print(vis)
     return vis
+
 
 def visible_from(row):
     # Return number of trees visible along a line from a height
@@ -37,6 +40,7 @@ def visible_from(row):
 
     # print(ret)
     return ret
+
 
 def part1(ll: list[str]) -> str:
     grid = construct_grid(ll)
@@ -52,6 +56,7 @@ def part1(ll: list[str]) -> str:
 
     return str(len(vis))
 
+
 def part2(ll: list[str]) -> str:
     grid = construct_grid(ll)
 
@@ -59,7 +64,7 @@ def part2(ll: list[str]) -> str:
     for x, y in itertools.product(range(1, len(grid[0]) - 1), range(1, len(grid) - 1)):
         # print(f"({x},{y})")
         scenic = visible_from(grid[y][x:])
-        scenic *= visible_from(list(reversed(grid[y][:x + 1])))
+        scenic *= visible_from(list(reversed(grid[y][: x + 1])))
         scenic *= visible_from([grid[i][x] for i in range(y, len(grid))])
         scenic *= visible_from(list(reversed([grid[i][x] for i in range(y + 1)])))
 

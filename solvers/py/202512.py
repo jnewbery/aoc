@@ -10,6 +10,7 @@ def split_list[T](l: list[T], s: T):
     out.append(current)
     return out
 
+
 def get_shapes(sections: list[list[str]]) -> list[tuple[int, int]]:
     shapes: list[tuple[int, int]] = []
     for section in sections:
@@ -25,6 +26,7 @@ def get_shapes(sections: list[list[str]]) -> list[tuple[int, int]]:
         shapes.append((shape_area, shape_cells))
 
     return shapes
+
 
 def part1(ll: list[str]) -> str:
     # Eric Wastl was very sneaky today. The full input has no borderline
@@ -57,6 +59,7 @@ def part1(ll: list[str]) -> str:
             sol += 1
 
     return str(sol)
+
 
 def part2(ll: list[str]) -> str:
     del ll

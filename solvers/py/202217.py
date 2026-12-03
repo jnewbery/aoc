@@ -1,24 +1,13 @@
 from itertools import count
 
 _ROCKS_INPUT = [
-   "####",
-
-   ".#.\n"
-   "###\n"
-   ".#.",
-
-   "..#\n"
-   "..#\n"
-   "###",
-
-    "#\n"
-    "#\n"
-    "#\n"
-    "#",
-
-    "##\n"
-    "##",
+    "####",
+    ".#.\n###\n.#.",
+    "..#\n..#\n###",
+    "#\n#\n#\n#",
+    "##\n##",
 ]
+
 
 def _get_rocks() -> list[set[tuple[int, int]]]:
     rocks: list[set[tuple[int, int]]] = []
@@ -29,10 +18,11 @@ def _get_rocks() -> list[set[tuple[int, int]]]:
                 if rock_cell == ".":
                     continue
                 elif rock_cell == "#":
-                    rock.add((x,y))
+                    rock.add((x, y))
         rocks.append(rock)
 
     return rocks
+
 
 def _move_rock(rock: set[tuple[int, int]], direction: tuple[int, int]) -> set[tuple[int, int]]:
     rock_out: set[tuple[int, int]] = set()
@@ -40,6 +30,7 @@ def _move_rock(rock: set[tuple[int, int]], direction: tuple[int, int]) -> set[tu
         rock_out.add((cell[0] + direction[0], cell[1] + direction[1]))
 
     return rock_out
+
 
 def _print_tunnel(rocks: set[tuple[int, int]], rock: set[tuple[int, int]]) -> None:
     top_height = max(y for _, y in rock)
@@ -56,6 +47,7 @@ def _print_tunnel(rocks: set[tuple[int, int]], rock: set[tuple[int, int]]) -> No
                 print(".", end="")
         print("|")
     print("+-------+\n")
+
 
 def _solve(ll: list[str], num_rocks: int) -> str:
     max_height = 0
@@ -113,7 +105,12 @@ def _solve(ll: list[str], num_rocks: int) -> str:
                 # - height up until now
                 # - number of cycles left * height diff of a cycle
                 # - height diff from this rock to the offset in the cycle of the remained
-                height = max_height + cycles * height_diff + rock_to_height[cache_entry[0] + remainder] - rock_to_height[cache_entry[0]]
+                height = (
+                    max_height
+                    + cycles * height_diff
+                    + rock_to_height[cache_entry[0] + remainder]
+                    - rock_to_height[cache_entry[0]]
+                )
                 return str(height)
             cache[cache_key] = (i, max_height, rock_diff)
         else:
@@ -125,6 +122,7 @@ def _solve(ll: list[str], num_rocks: int) -> str:
 def part1(ll: list[str], args=None) -> str:
     del args
     return _solve(ll, 2022)
+
 
 def part2(ll: list[str], args=None) -> str:
     del args

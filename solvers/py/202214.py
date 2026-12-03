@@ -2,6 +2,7 @@ from typing import Generator
 
 from itertools import count
 
+
 def get_pairs(ll) -> Generator[tuple[tuple[int, int], tuple[int, int]], None, None]:
     for l in ll:
         coords = l.split(" -> ")
@@ -13,6 +14,7 @@ def get_pairs(ll) -> Generator[tuple[tuple[int, int], tuple[int, int]], None, No
         for i in range(len(int_coords) - 1):
             yield (int_coords[i], int_coords[i + 1])
 
+
 def get_rocks(p: tuple[tuple[int, int], tuple[int, int]]) -> list[list[int]]:
     if p[0][0] != p[1][0]:
         return [[x, p[0][1]] for x in range(min(p[0][0], p[1][0]), max(p[0][0], p[1][0]) + 1)]
@@ -20,25 +22,28 @@ def get_rocks(p: tuple[tuple[int, int], tuple[int, int]]) -> list[list[int]]:
         return [[p[0][0], y] for y in range(min(p[0][1], p[1][1]), max(p[0][1], p[1][1]) + 1)]
     assert False, "invalid pairs"
 
+
 def print_cave(cave):
-    print('-' * len(cave[0]))
+    print("-" * len(cave[0]))
     for y in cave:
-        print(''.join(y))
+        print("".join(y))
+
 
 def add_sand(cave: list[list[str]], start: list[int]) -> tuple[int, int]:
     sand = start.copy()
     while True:
-        if cave[sand[0] + 1][sand[1]] == '.':
+        if cave[sand[0] + 1][sand[1]] == ".":
             sand[0] += 1
-        elif cave[sand[0] + 1][sand[1] - 1] == '.':
+        elif cave[sand[0] + 1][sand[1] - 1] == ".":
             sand[0] += 1
             sand[1] -= 1
-        elif cave[sand[0] + 1][sand[1] + 1] == '.':
+        elif cave[sand[0] + 1][sand[1] + 1] == ".":
             sand[0] += 1
             sand[1] += 1
         else:
-            cave[sand[0]][sand[1]] = 'o'
+            cave[sand[0]][sand[1]] = "o"
             return sand[0], sand[1]
+
 
 def get_cave(ll):
     rocks = []
@@ -53,22 +58,23 @@ def get_cave(ll):
 
     # shift x axis by min_x
     for rock in rocks:
-        rock[0] -= (min_x)
+        rock[0] -= min_x
     # print(rocks)
 
     entrance = [0, 500 - min_x]
 
-    cave = [['.' for _ in range(2 * max_y)] for _ in range(max_y)]
+    cave = [["." for _ in range(2 * max_y)] for _ in range(max_y)]
     # print_cave(cave)
 
     for rock in rocks:
-        cave[rock[1]][rock[0]] = '#'
+        cave[rock[1]][rock[0]] = "#"
     for x in range(len(cave[0])):
-        cave[-1][x] = '#'
-    cave[entrance[0]][entrance[1]] = '+'
+        cave[-1][x] = "#"
+    cave[entrance[0]][entrance[1]] = "+"
     # print_cave(cave)
 
     return (cave, entrance)
+
 
 def part1(ll: list[str]) -> str:
     cave, entrance = get_cave(ll)
@@ -80,6 +86,7 @@ def part1(ll: list[str]) -> str:
         # print("\033c", end="\033[A")
         # print_cave(cave)
     assert False, "No solution found"
+
 
 def part2(ll: list[str]) -> str:
     cave, entrance = get_cave(ll)

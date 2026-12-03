@@ -1,14 +1,17 @@
 import re
 import itertools
 
+
 def distance(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
+
 def get_sensor_beacon_radius(ll):
     for l in ll:
-        sb = [int(i) for i in re.findall(r'-?\d+', l)]
+        sb = [int(i) for i in re.findall(r"-?\d+", l)]
         r = distance((sb[0], sb[1]), (sb[2], sb[3]))
         yield ((sb[0], sb[1]), (sb[2], sb[3]), r)
+
 
 def row_cover(row, sensor, beacon, radius):
     if abs(sensor[1] - row) > radius:
@@ -23,6 +26,7 @@ def row_cover(row, sensor, beacon, radius):
         high_x -= 1
     return [low_x, high_x]
 
+
 def merge_covers(covers):
     if len(covers) == 1:
         return
@@ -34,6 +38,7 @@ def merge_covers(covers):
             del covers[i + 1]
         else:
             i += 1
+
 
 def tuning_freq(coord):
     return coord[0] * 4_000_000 + coord[1]
@@ -55,6 +60,7 @@ def part1(ll: list[str]) -> str:
     merge_covers(covers)
 
     return str(sum([cover[1] - cover[0] + 1 for cover in covers]))
+
 
 def part2(ll: list[str]) -> str:
     if len(ll) == 14:
@@ -82,9 +88,9 @@ def part2(ll: list[str]) -> str:
 
     # The solution coordinate must lie on the intersection of an "a" line and a "b" line
     for a, b in itertools.product(acoeffs, bcoeffs):
-        p = ((b-a)//2, (a+b)//2)
+        p = ((b - a) // 2, (a + b) // 2)
         if all(0 < c and c < MAX_X for c in p):
             if all(distance(p, sbr[0]) > sbr[2] for sbr in sbrs):
-                return(str(tuning_freq(p)))
+                return str(tuning_freq(p))
 
     assert False, "No solution found"

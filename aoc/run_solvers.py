@@ -28,20 +28,23 @@ from rich.progress import (
     TimeRemainingColumn,
 )
 
+
 class EXIT_CODES(enum.Enum):
     # Must match utils.EXIT_CODES
     SUCCESS = 0
     NOT_IMPLEMENTED = 38
     NO_INPUT = 39
 
+
 @cache
 def load_solutions(year: int, test: bool) -> list[str]:
     """Return the lines of a year's solutions file, or [] if it doesn't exist."""
-    file_path = SOLUTIONS_DIR / ('test' if test else 'full') / f"{year}.txt"
+    file_path = SOLUTIONS_DIR / ("test" if test else "full") / f"{year}.txt"
     try:
         return [line.strip() for line in file_path.read_text().splitlines()]
     except FileNotFoundError:
         return []
+
 
 def get_solution(year: int, day: int, part: int, test: bool) -> str | None:
     """Return the recorded solution for a part, or None if it hasn't been recorded."""
@@ -50,6 +53,7 @@ def get_solution(year: int, day: int, part: int, test: bool) -> str | None:
     if line_num >= len(lines) or not lines[line_num]:
         return None
     return lines[line_num]
+
 
 def execute_solver_iterations(day_execution: DayExecution, part_number: int, part_execution: PartExecution) -> None:
     """Run a part solver multiple times, updating part_execution in place."""
@@ -86,12 +90,13 @@ def execute_solver_iterations(day_execution: DayExecution, part_number: int, par
 
         try:
             timings.append(int(solver_output["execution_time"]))
-        except (KeyError, ValueError, TypeError):
+        except KeyError, ValueError, TypeError:
             part_execution.result = Result.BAD_OUTPUT
             break
 
     if part_execution.result == Result.SUCCESS and timings:
         part_execution.execution_time_micro_seconds = int(sum(timings) / len(timings))
+
 
 def run_solver(day_execution: DayExecution, progress: Progress | None = None, progress_task: int | None = None) -> None:
     for part_number, part_execution in day_execution.parts.items():
@@ -103,13 +108,16 @@ def run_solver(day_execution: DayExecution, progress: Progress | None = None, pr
             continue
 
         if progress and progress_task is not None:
-            progress.update(progress_task, description=f"Running {day_execution.year}{day_execution.day:02}{part_number}")
+            progress.update(
+                progress_task, description=f"Running {day_execution.year}{day_execution.day:02}{part_number}"
+            )
 
         execute_solver_iterations(day_execution, part_number, part_execution)
 
         day_execution.parts[part_number] = part_execution
         if progress and progress_task is not None:
             progress.advance(progress_task)
+
 
 @cache
 def get_manifest() -> dict[tuple[int, int], Implementation]:
@@ -124,10 +132,12 @@ def get_manifest() -> dict[tuple[int, int], Implementation]:
             manifest[(year, day)] = Implementation.NONE
     return manifest
 
+
 def get_implementation(implementation: Implementation, year: int, day: int) -> Implementation:
     if implementation != Implementation.MANIFEST:
         return implementation
     return get_manifest().get((year, day), Implementation.NONE)
+
 
 def build_solvers(implementations: set[Implementation]) -> None:
     """Run solvers/<lang>/build.sh for each implementation that has one. Exit if a build fails."""
@@ -140,9 +150,11 @@ def build_solvers(implementations: set[Implementation]) -> None:
             print(f"{implementation.display_name} build failed")
             sys.exit(1)
 
+
 def get_result_filename(day_execution: DayExecution, part: int) -> Path:
     suffix = "t" if day_execution.test else ""
     return RESULTS_DIR / f"{day_execution.year}{day_execution.day:02}{part}{suffix}.json"
+
 
 def build_part_result(day_execution: DayExecution, part: int, run_at: str) -> dict | None:
     part_execution = day_execution.parts.get(part)
@@ -164,6 +176,7 @@ def build_part_result(day_execution: DayExecution, part: int, run_at: str) -> di
         "iterations": part_execution.iterations,
     }
 
+
 def save_results(executions: list[DayExecution]) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     run_at = datetime.now().isoformat()
@@ -175,7 +188,15 @@ def save_results(executions: list[DayExecution]) -> None:
             with open(get_result_filename(execution, part), "w") as f:
                 json.dump(part_result, f, indent=2)
 
-def run_solvers(implementation: Implementation, year_days: list[str], parts: list[int], test: bool, iterations: int, show_progress: bool) -> list[DayExecution]:
+
+def run_solvers(
+    implementation: Implementation,
+    year_days: list[str],
+    parts: list[int],
+    test: bool,
+    iterations: int,
+    show_progress: bool,
+) -> list[DayExecution]:
     results: list[DayExecution] = []
 
     total_parts = len(year_days) * len(parts)
@@ -203,21 +224,38 @@ def run_solvers(implementation: Implementation, year_days: list[str], parts: lis
             parts_dict = {}
             day_implementation = get_implementation(implementation, year, day)
             if day_implementation == Implementation.NONE:
-                parts_dict = {part_number: PartExecution(result=Result.NOT_IMPLEMENTED, iterations=iterations) for part_number in parts}
+                parts_dict = {
+                    part_number: PartExecution(result=Result.NOT_IMPLEMENTED, iterations=iterations)
+                    for part_number in parts
+                }
             elif day_implementation == Implementation.MANIFEST:
                 raise AssertionError("Implementation should not be MANIFEST at this point")
             else:
                 assert day_implementation in {Implementation.PYTHON, Implementation.RUST, Implementation.OCAML}
-                commands = [[str(SOLVERS_DIR / day_implementation.value / "run.sh"), f"{year_day}{part}", "-v"] for part in parts]
+                commands = [
+                    [str(SOLVERS_DIR / day_implementation.value / "run.sh"), f"{year_day}{part}", "-v"]
+                    for part in parts
+                ]
                 if test:
                     for command in commands:
                         command.append("-t")
-                parts_dict = {part_number: PartExecution(command, iterations=iterations) for part_number, command in zip(parts, commands)}
-            execution = DayExecution(implementation=day_implementation, year=year, day=day, parts=parts_dict, test=test, iterations=iterations)
+                parts_dict = {
+                    part_number: PartExecution(command, iterations=iterations)
+                    for part_number, command in zip(parts, commands)
+                }
+            execution = DayExecution(
+                implementation=day_implementation,
+                year=year,
+                day=day,
+                parts=parts_dict,
+                test=test,
+                iterations=iterations,
+            )
             run_solver(execution, progress if isinstance(progress, Progress) else None, progress_task)
             results.append(execution)
 
     return results
+
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
     add_display_arguments(parser)
@@ -241,9 +279,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         type=Implementation,
         choices=[implementation.value for implementation in Implementation],
         default=Implementation.MANIFEST,
-        help="Which implementation to run. Pass '@' to use the manifest file."
+        help="Which implementation to run. Pass '@' to use the manifest file.",
     )
-    parser.add_argument("--build", action=argparse.BooleanOptionalAction, help="Build the solutions before running them", default=True)
+    parser.add_argument(
+        "--build", action=argparse.BooleanOptionalAction, help="Build the solutions before running them", default=True
+    )
 
 
 def main(args: argparse.Namespace) -> None:

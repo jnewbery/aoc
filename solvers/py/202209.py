@@ -1,5 +1,6 @@
 from typing import Generator
 
+
 def head_generator(ll: list[str]) -> Generator[list[int], None, None]:
     h = [0, 0]
     for l in ll:
@@ -15,6 +16,7 @@ def head_generator(ll: list[str]) -> Generator[list[int], None, None]:
                 case "L":
                     h = [h[0] - 1, h[1]]
             yield h
+
 
 def solve(ll: list[str], tail_len):
     tail = [[0, 0] for _ in range(tail_len + 1)]
@@ -36,8 +38,10 @@ def solve(ll: list[str], tail_len):
 
     return len(t_visited)
 
+
 def part1(ll: list[str]) -> str:
     return str(solve(ll, 1))
+
 
 def part2(ll: list[str]) -> str:
     return str(solve(ll, 9))

@@ -18,6 +18,7 @@ def _extract_solution(coords: list[tuple[int, int]]) -> str:
     sol = v_1000 + v_2000 + v_3000
     return str(sol)
 
+
 def _shuffle_coords(coords: list[tuple[int, int]]) -> list[tuple[int, int]]:
     list_len = len(coords)
 
@@ -41,6 +42,7 @@ def _shuffle_coords(coords: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
     return coords
 
+
 def part1(ll: list[str], args=None) -> str:
     del args
 
@@ -51,6 +53,7 @@ def part1(ll: list[str], args=None) -> str:
     coords = _shuffle_coords(coords)
 
     return _extract_solution(coords)
+
 
 def part2(ll: list[str], args=None) -> str:
     del args

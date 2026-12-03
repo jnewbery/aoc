@@ -83,7 +83,11 @@ class DayExecution:
 
     @property
     def total_execution_time(self) -> int | None:
-        return sum(part.execution_time_micro_seconds for part in self.parts.values() if part.execution_time_micro_seconds is not None)
+        return sum(
+            part.execution_time_micro_seconds
+            for part in self.parts.values()
+            if part.execution_time_micro_seconds is not None
+        )
 
     @property
     def implemented(self) -> bool:

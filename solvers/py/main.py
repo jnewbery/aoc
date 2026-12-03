@@ -10,6 +10,7 @@ from pathlib import Path
 
 from utils import EXIT_CODES
 
+
 def get_puzzle_input(puzzle: str, test: bool) -> list[str]:
     if test:
         input_dir = Path(__file__).parent.parent.parent / "inputs" / "test"
@@ -25,6 +26,7 @@ def get_puzzle_input(puzzle: str, test: bool) -> list[str]:
 
     with open(input_file) as f:
         return f.read().splitlines()
+
 
 def main(args: argparse.Namespace) -> None:
     puzzle = args.puzzle
@@ -49,13 +51,28 @@ def main(args: argparse.Namespace) -> None:
     else:
         print(str(sol))
 
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument("puzzle", help="Which puzzle to run, in format YYYYDDP.")
-    parser.add_argument("-t", "--test", action="store_true", default=False, help="Run solver on test input. Defaults to false")
-    parser.add_argument("-v", "--verbose", action="store_true", default=False, help="Print solution and execution information as JSON. Defaults to false")
-    parser.add_argument("-V", "--visualize", action="store_true", default=False, help="Enable visualization hooks for supported puzzles.")
+    parser.add_argument(
+        "-t", "--test", action="store_true", default=False, help="Run solver on test input. Defaults to false"
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        default=False,
+        help="Print solution and execution information as JSON. Defaults to false",
+    )
+    parser.add_argument(
+        "-V",
+        "--visualize",
+        action="store_true",
+        default=False,
+        help="Enable visualization hooks for supported puzzles.",
+    )
 
     args = parser.parse_args()
 

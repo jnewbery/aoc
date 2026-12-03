@@ -1,11 +1,13 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Gate:
     inputs: tuple[str, str]
     output: str
     operation: str
     resolved: int | None = None
+
 
 def resolve_wire(wire_name: str, wires: dict[str, Gate]) -> int:
     wire = wires[wire_name]
@@ -34,6 +36,7 @@ def resolve_wire(wire_name: str, wires: dict[str, Gate]) -> int:
     wire.resolved = output
     return output
 
+
 def part1(ll: list[str]) -> str:
     wires: dict[str, Gate] = {}
     for l in ll:
@@ -52,7 +55,8 @@ def part1(ll: list[str]) -> str:
     wires_list = list(wires.values())
     wires_list.sort(key=lambda x: x.output, reverse=True)
     z_values = "".join([str(wire.resolved) for wire in wires_list if wire.output[0] == "z"])
-    return(str(int(z_values, 2)))
+    return str(int(z_values, 2))
+
 
 def part2(ll: list[str]) -> str:
     gates: list[Gate] = []
@@ -65,9 +69,11 @@ def part2(ll: list[str]) -> str:
 
     bad_gates: set[str] = set()
     for gate in gates:
-        if gate.output[0] == 'z' and not (gate.output == 'z45' or gate.operation == 'XOR'):
+        if gate.output[0] == "z" and not (gate.output == "z45" or gate.operation == "XOR"):
             bad_gates.add(gate.output)
-        elif gate.operation == 'XOR' and not (gate.inputs[0][0] == 'x' or gate.inputs[1][0] == 'x' or gate.output[0] == 'z'):
+        elif gate.operation == "XOR" and not (
+            gate.inputs[0][0] == "x" or gate.inputs[1][0] == "x" or gate.output[0] == "z"
+        ):
             bad_gates.add(gate.output)
         if gate.operation == "AND" and "x00" not in (gate.inputs[0], gate.inputs[1]):
             for subgate in gates:
@@ -79,4 +85,3 @@ def part2(ll: list[str]) -> str:
                     bad_gates.add(gate.output)
 
     return ",".join(sorted(bad_gates))
-

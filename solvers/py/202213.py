@@ -1,5 +1,6 @@
 import functools
 
+
 def get_pairs(ll):
     while ll:
         a = eval(ll.pop(0))
@@ -7,6 +8,7 @@ def get_pairs(ll):
         if ll:
             ll.pop(0)  # empty line
         yield a, b
+
 
 def compare(a: list | int, b: list | int) -> int:
     # print(f"comparing {a} and {b}")
@@ -16,7 +18,7 @@ def compare(a: list | int, b: list | int) -> int:
         if a > b:
             return 1
         return 0
-    
+
     if type(a) == list and type(b) == list:
         for i in range(min(len(a), len(b))):
             comp = compare(a[i], b[i])
@@ -27,12 +29,13 @@ def compare(a: list | int, b: list | int) -> int:
         if len(a) > len(b):
             return 1
         return 0
-    
+
     if type(a) == list and type(b) == int:
         return compare(a, [b])
 
     # else type(b) == list and type(a) == int:
     return compare([a], b)
+
 
 def part1(ll: list[str]) -> str:
     sol = 0
@@ -42,6 +45,7 @@ def part1(ll: list[str]) -> str:
             # print("in order")
             sol += i + 1
     return str(sol)
+
 
 def part2(ll: list[str]) -> str:
     signals: list[list[list[int]]] = [eval(l) for l in ll if l]

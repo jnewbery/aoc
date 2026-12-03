@@ -5,12 +5,14 @@ import enum
 from dataclasses import dataclass, replace
 from itertools import islice
 
+
 class Action(enum.Enum):
     NONE = enum.auto()
     ORE = enum.auto()
     CLAY = enum.auto()
     OBS = enum.auto()
     GEO = enum.auto()
+
 
 @dataclass
 class Inventory:
@@ -25,17 +27,22 @@ class Inventory:
 
     @property
     def total(self) -> int:
-        return self.ore_bots + self.ore + self.clay_bots + self.clay + self.obs_bots + self.obs + self.geo_bots + self.geo
+        return (
+            self.ore_bots + self.ore + self.clay_bots + self.clay + self.obs_bots + self.obs + self.geo_bots + self.geo
+        )
 
     def dominates(self, other: Inventory) -> bool:
-        return (self.ore_bots >= other.ore_bots and
-            self.ore >= other.ore and
-            self.clay_bots >= other.clay_bots and
-            self.clay >= other.clay and
-            self.obs_bots >= other.obs_bots and
-            self.obs >= other.obs and
-            self.geo_bots >= other.geo_bots and
-            self.geo >= other.geo)
+        return (
+            self.ore_bots >= other.ore_bots
+            and self.ore >= other.ore
+            and self.clay_bots >= other.clay_bots
+            and self.clay >= other.clay
+            and self.obs_bots >= other.obs_bots
+            and self.obs >= other.obs
+            and self.geo_bots >= other.geo_bots
+            and self.geo >= other.geo
+        )
+
 
 @dataclass
 class InventoryWithForbiddenActions:
@@ -44,6 +51,7 @@ class InventoryWithForbiddenActions:
     # in one minute, but instead we do nothing, we can't build the same
     # bot the following minute.
     forbidden_actions: set[Action]
+
 
 @dataclass
 class Blueprint:
@@ -65,6 +73,7 @@ class Blueprint:
     @property
     def max_obs_cost(self) -> int:
         return self.geo_bot_obs_cost
+
 
 def _apply_action(inv: Inventory, blueprint: Blueprint, act: Action) -> Inventory:
     new_inv = replace(inv)
@@ -92,18 +101,23 @@ def _apply_action(inv: Inventory, blueprint: Blueprint, act: Action) -> Inventor
             pass
     return new_inv
 
+
 def _possible_actions(inv: Inventory, blueprint: Blueprint) -> set[Action]:
     """Determine whether we can/should build a bot of any type. We check that:
-        - we have enough resource to build that bot
-        - and there are fewer bots of that resource type than the greatest cost for that resource
-          type (otherwise there's no benefit to building another robot of that type
-        """
+    - we have enough resource to build that bot
+    - and there are fewer bots of that resource type than the greatest cost for that resource
+      type (otherwise there's no benefit to building another robot of that type
+    """
     possible_actions: set[Action] = {Action.NONE}
     if inv.ore >= blueprint.ore_bot_ore_cost and inv.ore_bots < blueprint.max_ore_cost:
         possible_actions.add(Action.ORE)
     if inv.ore >= blueprint.clay_bot_ore_cost and inv.clay_bots < blueprint.max_clay_cost:
         possible_actions.add(Action.CLAY)
-    if inv.ore >= blueprint.obs_bot_ore_cost and inv.clay >= blueprint.obs_bot_clay_cost and inv.obs_bots < blueprint.max_obs_cost:
+    if (
+        inv.ore >= blueprint.obs_bot_ore_cost
+        and inv.clay >= blueprint.obs_bot_clay_cost
+        and inv.obs_bots < blueprint.max_obs_cost
+    ):
         possible_actions.add(Action.OBS)
     if inv.ore >= blueprint.geo_bot_ore_cost and inv.obs >= blueprint.geo_bot_obs_cost:
         possible_actions.add(Action.GEO)
@@ -114,7 +128,9 @@ def _possible_actions(inv: Inventory, blueprint: Blueprint) -> set[Action]:
 def get_blueprint_score(blueprint: Blueprint, minutes: int) -> int:
     """Get the best number of geodes possible from a blueprint"""
     # Always start with 1 ord producing robot and nothing else
-    best: list[InventoryWithForbiddenActions] = [InventoryWithForbiddenActions(Inventory(1, 0, 0, 0, 0, 0, 0, 0), set())]
+    best: list[InventoryWithForbiddenActions] = [
+        InventoryWithForbiddenActions(Inventory(1, 0, 0, 0, 0, 0, 0, 0), set())
+    ]
 
     for minute in range(minutes):
         new_best: list[InventoryWithForbiddenActions] = []
@@ -136,13 +152,23 @@ def get_blueprint_score(blueprint: Blueprint, minutes: int) -> int:
             else:
                 for action in possible_actions:
                     if action == Action.NONE:
-                        new_best.append(InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.NONE), possible_actions - {Action.NONE}))
+                        new_best.append(
+                            InventoryWithForbiddenActions(
+                                _apply_action(inv.inv, blueprint, Action.NONE), possible_actions - {Action.NONE}
+                            )
+                        )
                     if action == Action.ORE and Action.ORE not in inv.forbidden_actions:
-                        new_best.append(InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.ORE), set()))
+                        new_best.append(
+                            InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.ORE), set())
+                        )
                     if action == Action.CLAY and Action.CLAY not in inv.forbidden_actions:
-                        new_best.append(InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.CLAY), set()))
+                        new_best.append(
+                            InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.CLAY), set())
+                        )
                     if action == Action.OBS and Action.OBS not in inv.forbidden_actions:
-                        new_best.append(InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.OBS), set()))
+                        new_best.append(
+                            InventoryWithForbiddenActions(_apply_action(inv.inv, blueprint, Action.OBS), set())
+                        )
         best = new_best
         # print(minute)
         # print(f"{len(best)} candidates")
@@ -151,11 +177,13 @@ def get_blueprint_score(blueprint: Blueprint, minutes: int) -> int:
     # print(blueprint_score)
     return blueprint_score
 
+
 def _get_index_and_blueprint(l: str) -> tuple[int, Blueprint]:
     params = get_numbers(l)
     index = params[0]
     blueprint = Blueprint(params[1], params[2], params[3], params[4], params[5], params[6])
     return index, blueprint
+
 
 def part1(ll: list[str], args=None) -> str:
     del args
@@ -167,6 +195,7 @@ def part1(ll: list[str], args=None) -> str:
         # print(blueprint)
         score += index * get_blueprint_score(blueprint, MINUTES)
     return str(score)
+
 
 def part2(ll: list[str], args=None) -> str:
     del args

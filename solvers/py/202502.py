@@ -1,5 +1,6 @@
 import math
 
+
 def merge_and_split(pairs: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """Given a list of ranges:
     - merge any overlapping or adjacent ranges so that no range overlaps
@@ -27,6 +28,7 @@ def merge_and_split(pairs: list[tuple[int, int]]) -> list[tuple[int, int]]:
             i += 1
 
     return pairs
+
 
 def sum_rep_digit_block_nums_between(lower: int, higher: int) -> int:
     rdbns: set[int] = set()
@@ -60,11 +62,12 @@ def sum_rep_n_digit_block_nums_between(lower: int, higher: int, repeats: int) ->
     rdbs = {i * divisor for i in range(bottom_rdbn, top_rdbn + 1)}
     return rdbs
 
+
 def part1(ll: list[str]) -> str:
     invalids: int = 0
     pairs: list[tuple[int, int]] = []
-    for str_pair in ll[0].split(','):
-        pair = str_pair.split('-')
+    for str_pair in ll[0].split(","):
+        pair = str_pair.split("-")
         pairs.append((int(pair[0]), int(pair[1])))
     pairs = merge_and_split(pairs)
 
@@ -72,11 +75,12 @@ def part1(ll: list[str]) -> str:
         invalids += sum(sum_rep_n_digit_block_nums_between(*pair, 2))
     return str(invalids)
 
+
 def part2(ll: list[str]) -> str:
     invalids: int = 0
     pairs: list[tuple[int, int]] = []
-    for str_pair in ll[0].split(','):
-        pair = str_pair.split('-')
+    for str_pair in ll[0].split(","):
+        pair = str_pair.split("-")
         pairs.append((int(pair[0]), int(pair[1])))
     pairs = merge_and_split(pairs)
 

@@ -2,8 +2,9 @@ from dataclasses import dataclass
 import operator
 from typing import Callable
 
+
 @dataclass
-class Monkey():
+class Monkey:
     left: str | int | None
     right: str | int | None
     num: int | None
@@ -50,8 +51,9 @@ def part1(ll: list[str], args=None) -> str:
 
     return str(monkeys["root"].val(monkeys))
 
+
 @dataclass
-class Monkey2():
+class Monkey2:
     left: str | int | None = None
     right: str | int | None = None
     num: int | None = None

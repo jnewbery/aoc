@@ -1,7 +1,9 @@
 import re
 
+
 def get_numbers(l):
     return (int(a) for a in re.split(",|-", l))
+
 
 def part1(ll: list[str]) -> str:
     sol = 0
@@ -15,6 +17,7 @@ def part1(ll: list[str]) -> str:
             sol += 1
 
     return str(sol)
+
 
 def part2(ll: list[str]) -> str:
     sol = 0

@@ -2,10 +2,12 @@ def norm1(n):
     """Normalize 1 -> 1 , 0 -> -1"""
     return 2 * int(n) - 1
 
+
 def norm2(n):
     """Normalize +ve -> 1, -ve -> 0"""
     assert n != 0
     return ((n // abs(n)) + 1) // 2
+
 
 class Node:
     def __init__(self):
@@ -22,14 +24,14 @@ class Node:
                 assert not self.ones
                 self.zeros = Node()
                 self.ones = Node()
-            if left_bit == '0':
+            if left_bit == "0":
                 self.zeros.store(l, number)
             else:
                 assert self.ones is not None
                 self.ones.store(l, number)
 
-    """02 rating => mode == True, co2 rating => mode == False"""
     def rating(self, mode):
+        """02 rating => mode == True, co2 rating => mode == False"""
         node = self
         number = 0
         while node.zeros:
@@ -43,6 +45,7 @@ class Node:
                 node = node.zeros
         return number
 
+
 def part1(ll: list[str]) -> str:
     normed_lines = list([map(norm1, l) for l in ll])
     line_len = len(ll[0])
@@ -53,17 +56,18 @@ def part1(ll: list[str]) -> str:
     for i, d in enumerate(reversed(gamma_list)):
         gamma += d * 2**i
 
-    epsilon = 2 ** line_len - 1 - gamma
+    epsilon = 2**line_len - 1 - gamma
 
     return gamma * epsilon
+
 
 def part2(ll: list[str]) -> str:
     root = Node()
     for l in ll:
-        number = int(''.join(list(l)), 2)
+        number = int("".join(list(l)), 2)
         root.store(list(l), number)
 
     o2 = root.rating(True)
     co2 = root.rating(False)
-    
+
     return str(o2 * co2)

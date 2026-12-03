@@ -1,6 +1,7 @@
 from collections import defaultdict
 from itertools import accumulate
 
+
 def get_directories(ll):
     counted_files = set()
     dirs = defaultdict(int)
@@ -8,11 +9,16 @@ def get_directories(ll):
     curr = []
     for l in ll:
         match l.split():
-            case '$', 'cd', '/': curr = ['/']
-            case '$', 'cd', '..': curr.pop()
-            case '$', 'cd', x: curr.append(x+'/')
-            case '$', 'ls': pass
-            case 'dir', _: pass
+            case "$", "cd", "/":
+                curr = ["/"]
+            case "$", "cd", "..":
+                curr.pop()
+            case "$", "cd", x:
+                curr.append(x + "/")
+            case "$", "ls":
+                pass
+            case "dir", _:
+                pass
             case size, filename:
                 full_filename = "".join(curr) + filename
                 if full_filename not in counted_files:
@@ -21,6 +27,7 @@ def get_directories(ll):
                         dirs[p] += int(size)
 
     return dirs
+
 
 def part1(ll: list[str]) -> str:
     directories = get_directories(ll)
@@ -31,6 +38,7 @@ def part1(ll: list[str]) -> str:
             sol += v
 
     return str(sol)
+
 
 def part2(ll: list[str]) -> str:
     directories = get_directories(ll)

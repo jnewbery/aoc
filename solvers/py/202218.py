@@ -1,15 +1,9 @@
 from collections import deque
 
-_ADJACENCIES = [
-    (1, 0, 0),
-    (-1, 0, 0),
-    (0, 1, 0),
-    (0, -1, 0),
-    (0, 0, 1),
-    (0, 0, -1)
-]
+_ADJACENCIES = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
 
 _DIRECTIONS = [(2 * x, 2 * y, 2 * z) for x, y, z in _ADJACENCIES]
+
 
 def get_faces(cubes: set[tuple[int, int, int]]) -> set[tuple[int, int, int]]:
     faces: set[tuple[int, int, int]] = set()
@@ -21,6 +15,7 @@ def get_faces(cubes: set[tuple[int, int, int]]) -> set[tuple[int, int, int]]:
 
     return faces
 
+
 def part1(ll: list[str], args=None) -> str:
     del args
     cubes: set[tuple[int, int, int]] = set()
@@ -29,13 +24,16 @@ def part1(ll: list[str], args=None) -> str:
         coords = [int(d) * 2 for d in l.split(",")]
         cube = (coords[0], coords[1], coords[2])
         cubes.add(cube)
-            
+
     return str(len(get_faces(cubes)))
 
-def flood_fill(borders: set[tuple[int, int, int]],
-               start_point: tuple[int, int, int],
-               min_coords: tuple[int, int, int],
-               max_coords: tuple[int, int, int]) -> set[tuple[int, int, int]]:
+
+def flood_fill(
+    borders: set[tuple[int, int, int]],
+    start_point: tuple[int, int, int],
+    min_coords: tuple[int, int, int],
+    max_coords: tuple[int, int, int],
+) -> set[tuple[int, int, int]]:
     min_x, min_y, min_z = min_coords
     max_x, max_y, max_z = max_coords
 
@@ -54,6 +52,7 @@ def flood_fill(borders: set[tuple[int, int, int]],
             queue.append((x + dx, y + dy, z + dz))
     return visited
 
+
 def part2(ll: list[str], args=None) -> str:
     del args
 
@@ -66,9 +65,7 @@ def part2(ll: list[str], args=None) -> str:
 
     # Expand space to +1 around lowest/highest values in each dimension
     min_coords = (-2, -2, -2)
-    max_coords = (max(x for x, _, _ in cubes) + 2,
-                  max(y for _, y, _ in cubes) + 2,
-                  max(z for _, _, z in cubes) + 2)
+    max_coords = (max(x for x, _, _ in cubes) + 2, max(y for _, y, _ in cubes) + 2, max(z for _, _, z in cubes) + 2)
     # print(f"({min_coords}) -> {max_coords}")
 
     # flood-fill entire outer space from (-2, -2, -2)

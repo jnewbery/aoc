@@ -7,13 +7,15 @@ from aoc.utils import PUZZLES, iter_year_days
 
 BASE_URL = "https://adventofcode.com/"
 
+
 def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
-    url = f'{BASE_URL}{year}/day/{day}/input'
+    url = f"{BASE_URL}{year}/day/{day}/input"
     resp = requests.get(url, cookies=cookie)
     if resp.status_code != 200:
         raise Exception(f"Failed to get input for {year} day {day}. {resp.status_code}: {resp.text}")
 
     return resp.text
+
 
 def _main(in_year: int | None, in_day: int | None, overwrite: bool):
     cookies = {}
@@ -53,14 +55,17 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
         if len(first_line) > 30:
             first_line = first_line[:30] + " ..."
         print(f"Writing input file for {year} day {day}: {first_line}")
-        with open(input_file, 'w') as f:
+        with open(input_file, "w") as f:
             f.write(input_text)
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument('--year', '-y', type=int, default=None, help='Year of the advent of code')
-    parser.add_argument('--day', '-d', type=int, default=None, help='Day of the advent of code')
-    parser.add_argument('--overwrite', '-o', action='store_true', default=False, help='Overwrite the input file if it exists')
+    parser.add_argument("--year", "-y", type=int, default=None, help="Year of the advent of code")
+    parser.add_argument("--day", "-d", type=int, default=None, help="Day of the advent of code")
+    parser.add_argument(
+        "--overwrite", "-o", action="store_true", default=False, help="Overwrite the input file if it exists"
+    )
+
 
 def main(args: argparse.Namespace) -> None:
     _main(args.year, args.day, args.overwrite)

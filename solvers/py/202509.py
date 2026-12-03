@@ -4,6 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
+
 def compress_coordinates(coordinates: list[tuple[int, int]]) -> list[tuple[int, int]]:
     x_values = [c[0] for c in coordinates]
     y_values = [c[1] for c in coordinates]
@@ -21,10 +22,9 @@ def span(c1, c2):
     return {(x, y) for x in range(x_min, x_max + 1) for y in range(y_min, y_max + 1)}
 
 
-def flood_fill(borders: set[tuple[int, int]],
-               start_points: list[tuple[int, int]],
-               x_max: int,
-               y_max: int) -> set[tuple[int, int]]:
+def flood_fill(
+    borders: set[tuple[int, int]], start_points: list[tuple[int, int]], x_max: int, y_max: int
+) -> set[tuple[int, int]]:
     directions = [(0, 1), (0, -1), (-1, 0), (1, 0)]
     visited = set()
     queue = deque(start_points)
@@ -67,10 +67,10 @@ def rectangle_overlaps(p1: tuple[int, int], p2: tuple[int, int], space: set[tupl
             return True
     return False
 
-def visualize_compressed_grid(compressed: list[tuple[int, int]],
-                              borders: set[tuple[int, int]],
-                              outside: set[tuple[int, int]],
-                              output_path: Path) -> None:
+
+def visualize_compressed_grid(
+    compressed: list[tuple[int, int]], borders: set[tuple[int, int]], outside: set[tuple[int, int]], output_path: Path
+) -> None:
     points = set(compressed) | borders | outside
     max_x = max(x for x, _ in points)
     max_y = max(y for _, y in points)
@@ -98,10 +98,11 @@ def visualize_compressed_grid(compressed: list[tuple[int, int]],
     fig.savefig(output_path, dpi=220)
     plt.close(fig)
 
+
 def part1(ll: list[str]) -> str:
     corners = []
     for l in ll:
-        corners.append([int(c) for c in l.split(',')])
+        corners.append([int(c) for c in l.split(",")])
 
     largest = 0
     for i in range(len(corners)):
@@ -110,6 +111,7 @@ def part1(ll: list[str]) -> str:
             largest = max(area, largest)
 
     return str(largest)
+
 
 def part2(ll: list[str], args=None) -> str:
     coordinates: list[tuple[int, int]] = []

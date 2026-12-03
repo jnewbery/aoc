@@ -1,16 +1,19 @@
 import heapq
 
+
 def d_squared(p1: tuple[int, int, int], p2: tuple[int, int, int]) -> int:
     return (p1[0] - p2[0]) ** 2 + (p1[1] - p2[1]) ** 2 + (p1[2] - p2[2]) ** 2
+
 
 def get_relays(ll: list[str]) -> list[tuple[int, int, int]]:
     relays: list[tuple[int, int, int]] = []
     for l in ll:
-        dims = l.split(',')
+        dims = l.split(",")
         relay = (int(dims[0]), int(dims[1]), int(dims[2]))
         relays.append(relay)
 
     return relays
+
 
 def get_d_squared_to_relays(relays: list[tuple[int, int, int]]) -> list[tuple[int, tuple[int, int]]]:
     # (distance squared, relays). We order them in this way
@@ -23,6 +26,7 @@ def get_d_squared_to_relays(relays: list[tuple[int, int, int]]) -> list[tuple[in
 
     heapq.heapify(d_squared_relays)
     return d_squared_relays
+
 
 def part1(ll: list[str]) -> str:
     if len(ll) == 20:
@@ -61,13 +65,14 @@ def part1(ll: list[str]) -> str:
     lens = list(reversed(sorted(circuit_id_to_len.values())))
     return str(lens[0] * lens[1] * lens[2])
 
+
 def part2(ll: list[str]) -> str:
     relays = get_relays(ll)
 
     d_squared_relays = get_d_squared_to_relays(relays)
 
     relay_to_circuit: dict[int, set[int]] = {}
-    while(True):
+    while True:
         _, relay_ij = heapq.heappop(d_squared_relays)
         i, j = relay_ij
         if i not in relay_to_circuit and j not in relay_to_circuit:

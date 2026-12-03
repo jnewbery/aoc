@@ -9,18 +9,16 @@ from scipy.optimize import milp, LinearConstraint, Bounds
 
 def part1(ll: list[str]) -> str:
     ret = 0
-    pattern = re.compile(
-        r'^\[(?P<A>[^\]]+)\]\s+(?P<B>.+?)\s+\{(?P<C>[^}]+)\}$'
-    )
+    pattern = re.compile(r"^\[(?P<A>[^\]]+)\]\s+(?P<B>.+?)\s+\{(?P<C>[^}]+)\}$")
     for l in ll:
         m = pattern.match(l)
         assert m
         target_str, buttons_str, _ = m.groups()
-        target = int(target_str.replace('.', '0').replace('#', '1')[::-1], 2)
+        target = int(target_str.replace(".", "0").replace("#", "1")[::-1], 2)
 
         buttons: list[int] = []
         for b_str in re.findall(r"\(([^)]*)\)", buttons_str):
-            b = sum([2 ** int(n) for n in b_str.split(',')])
+            b = sum([2 ** int(n) for n in b_str.split(",")])
             buttons.append(b)
 
         # BFS the different button combinations
@@ -32,8 +30,8 @@ def part1(ll: list[str]) -> str:
                 # print("success")
                 break
 
-
     return str(ret)
+
 
 def solve(buttons: list[NDArray], button_ix: int, target: NDArray) -> int | bool:
     # print(buttons[button_ix], target)
@@ -54,9 +52,7 @@ def solve(buttons: list[NDArray], button_ix: int, target: NDArray) -> int | bool
 
 
 def part2(ll: list[str]) -> str:
-    pattern = re.compile(
-        r'^\[(?P<A>[^\]]+)\]\s+(?P<B>.+?)\s+\{(?P<C>[^}]+)\}$'
-    )
+    pattern = re.compile(r"^\[(?P<A>[^\]]+)\]\s+(?P<B>.+?)\s+\{(?P<C>[^}]+)\}$")
     ret = 0
     for l in ll:
         m = pattern.match(l)
@@ -64,13 +60,13 @@ def part2(ll: list[str]) -> str:
         _, buttons_str, joltages_str = m.groups()
         # print(buttons_str, joltages_str)
 
-        joltages_list = [int(j) for j in joltages_str.split(',')]
+        joltages_list = [int(j) for j in joltages_str.split(",")]
         joltages: NDArray = np.array(joltages_list, dtype=float)
 
         buttons_strings: list[str] = re.findall(r"\(([^)]*)\)", buttons_str)
         buttons: NDArray = np.zeros((len(buttons_strings), len(joltages)), dtype=int)
         for i, b_str in enumerate(buttons_strings):
-            counters = [int(l) for l in b_str.split(',')]
+            counters = [int(l) for l in b_str.split(",")]
             buttons[i][counters] = 1
         buttons = buttons.transpose()
 

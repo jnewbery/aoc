@@ -1,5 +1,6 @@
 import re
 
+
 def make_stacks(ll):
     stacks = [[] for _ in range((len(ll[0]) + 1) // 4)]
     # print(stacks)
@@ -20,21 +21,23 @@ def make_stacks(ll):
 
     return stacks
 
+
 def part1(ll: list[str]) -> str:
     stacks = make_stacks(ll)
 
     for l in ll:
-        repeat, from_stack, to_stack = (int(n) for n in re.findall('[0-9]+', l))
+        repeat, from_stack, to_stack = (int(n) for n in re.findall("[0-9]+", l))
         for _ in range(repeat):
             stacks[to_stack - 1].insert(0, stacks[from_stack - 1].pop(0))
 
-    sol = ''.join(a[0] for a in stacks if a)
+    sol = "".join(a[0] for a in stacks if a)
     return sol
+
 
 def part2(ll: list[str]) -> str:
     stacks = make_stacks(ll)
     for l in ll:
-        repeat, from_stack, to_stack = (int(n) for n in re.findall('[0-9]+', l))
+        repeat, from_stack, to_stack = (int(n) for n in re.findall("[0-9]+", l))
         # stacks list is zero indexed
         from_stack -= 1
         to_stack -= 1
@@ -42,5 +45,5 @@ def part2(ll: list[str]) -> str:
         del stacks[from_stack][:repeat]
         stacks[to_stack] = to_move + stacks[to_stack]
 
-    sol = ''.join(a[0] for a in stacks if a)
+    sol = "".join(a[0] for a in stacks if a)
     return sol

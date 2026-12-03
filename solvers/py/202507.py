@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+
 def part1(ll: list[str]) -> str:
     height, width = len(ll), len(ll[0])
     # The start position is always in the first row
@@ -20,10 +21,10 @@ def part1(ll: list[str]) -> str:
         if j >= height - 1:
             # reached the bottom
             continue
-        elif ll[j + 1][i] == '.':
+        elif ll[j + 1][i] == ".":
             # nothing below, path continues down
             path[(i, j + 1)] = True
-        elif ll[j + 1][i] == '^':
+        elif ll[j + 1][i] == "^":
             # splitter below, path branches. We can only hit the splitter from one
             # cell in the path (directly above), so there's no chance of double counting
             splitters += 1
@@ -33,6 +34,7 @@ def part1(ll: list[str]) -> str:
                 path[(i - 1, j + 1)] = True
 
     return str(splitters)
+
 
 def part2(ll: list[str]) -> str:
     height, width = len(ll), len(ll[0])
@@ -56,10 +58,10 @@ def part2(ll: list[str]) -> str:
             # reached the bottom. superpositions the quantum superpositions that led us here
             superpositions += timelines
             continue
-        elif ll[j + 1][i] == '.':
+        elif ll[j + 1][i] == ".":
             # nothing below, path continues down
             quantum_path[(i, j + 1)] += timelines
-        elif ll[j + 1][i] == '^':
+        elif ll[j + 1][i] == "^":
             # splitter below, path branches. Add superpositions to down-left and down-right.
             if i < width - 1:
                 quantum_path[(i + 1, j + 1)] += timelines

@@ -8,13 +8,15 @@ BASE_URL = "https://adventofcode.com/"
 
 THIS_YEAR = datetime.date.today().year
 
+
 def get_input(year: int, day: int, cookie: dict[str, str]) -> str:
-    url = f'{BASE_URL}{year}/day/{day}/input'
+    url = f"{BASE_URL}{year}/day/{day}/input"
     resp = requests.get(url, cookies=cookie)
     if resp.status_code != 200:
         raise Exception(f"Failed to get input for {year} day {day}. {resp.status_code}: {resp.text}")
 
     return resp.text
+
 
 def _main(year: int | None, day: int | None, test: bool):
     if year is None:
@@ -33,7 +35,7 @@ def _main(year: int | None, day: int | None, test: bool):
     if day < 1 or day > DAYS_IN_YEAR:
         raise ValueError(f"Day must be between 1 and {DAYS_IN_YEAR}")
 
-    solutions_file = SOLUTIONS_DIR / ('test' if test else 'full') / f"{year}.txt"
+    solutions_file = SOLUTIONS_DIR / ("test" if test else "full") / f"{year}.txt"
     new_solutions_file = solutions_file.parent / f"{year}.txt.new"
 
     with open(solutions_file) as f:
@@ -53,16 +55,20 @@ def _main(year: int | None, day: int | None, test: bool):
         if new_part2 != "":
             lines[day * 2 - 1] = new_part2 + "\n"
 
-        with open(new_solutions_file, 'w') as f:
+        with open(new_solutions_file, "w") as f:
             f.writelines(lines)
 
     # Move the new file to the old file
     new_solutions_file.rename(solutions_file)
 
+
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument('--year', '-y', type=int, default=None, help='Year of the advent of code')
-    parser.add_argument('--day', '-d', type=int, default=None, help='Day of the advent of code')
-    parser.add_argument('--test', '-t', action='store_true', default=False, help='Whether to add the test solution. Defaults to False')
+    parser.add_argument("--year", "-y", type=int, default=None, help="Year of the advent of code")
+    parser.add_argument("--day", "-d", type=int, default=None, help="Day of the advent of code")
+    parser.add_argument(
+        "--test", "-t", action="store_true", default=False, help="Whether to add the test solution. Defaults to False"
+    )
+
 
 def main(args: argparse.Namespace) -> None:
     _main(args.year, args.day, args.test)

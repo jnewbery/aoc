@@ -1,11 +1,12 @@
 DIAL_SIZE = 100
 
+
 def part1(ll: list[str]) -> str:
     pos = 50
     count = 0
     for l in ll:
         direction, steps = l[0], int(l[1:])
-        if direction == 'R':
+        if direction == "R":
             pos = (pos + steps) % DIAL_SIZE
         else:
             pos = (pos - steps) % DIAL_SIZE
@@ -13,12 +14,13 @@ def part1(ll: list[str]) -> str:
             count += 1
     return str(count)
 
+
 def part2(ll: list[str]) -> str:
     pos = 50
     count = 0
     for l in ll:
         direction, steps = l[0], int(l[1:])
-        if direction == 'R':
+        if direction == "R":
             # rots is how many rotations we made past 0
             rots, pos = divmod(pos + steps, DIAL_SIZE)
             count += rots

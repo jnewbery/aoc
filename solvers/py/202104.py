@@ -24,12 +24,14 @@ class Board:
 
         return False
 
+
 def parse_input(ll: list[str]) -> tuple[list[int], list[Board | None]]:
-    draws = [int(d) for d in ll.pop(0).split(',')]
+    draws = [int(d) for d in ll.pop(0).split(",")]
     nonempty = [l for l in ll if l]
-    boards: list[Board | None] = [Board(nonempty[i:i + 5], i / 5) for i in range(0, len(nonempty), 5)]
+    boards: list[Board | None] = [Board(nonempty[i : i + 5], i / 5) for i in range(0, len(nonempty), 5)]
 
     return draws, boards
+
 
 def part1(ll: list[str]) -> str:
     draws, boards = parse_input(ll)
@@ -41,6 +43,7 @@ def part1(ll: list[str]) -> str:
             if ret != False:
                 return ret
     assert False, "no solution found"
+
 
 def part2(ll: list[str]) -> str:
     draws, boards = parse_input(ll)

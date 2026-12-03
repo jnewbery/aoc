@@ -1,6 +1,7 @@
 from collections import defaultdict
 from itertools import pairwise
 
+
 def get_devices(ll: list[str], start_name: str, end_name: str) -> dict[str, list[str]]:
     devices: dict[str, list[str]] = {}
 
@@ -12,6 +13,7 @@ def get_devices(ll: list[str], start_name: str, end_name: str) -> dict[str, list
         devices[from_device] = to_devices
     devices[end_name] = []
     return devices
+
 
 def get_devices_depth_order(devices: dict[str, list[str]], start_name: str) -> list[str]:
     depths: dict[str, int] = {start_name: 0}
@@ -27,6 +29,7 @@ def get_devices_depth_order(devices: dict[str, list[str]], start_name: str) -> l
 
     return sorted(depths.keys(), key=lambda n: depths[n])
 
+
 def get_paths(devices: dict[str, list[str]], devices_depth_order: list[str], start_name: str, end_name: str) -> int:
     assert start_name in devices_depth_order
     assert end_name in devices_depth_order
@@ -34,7 +37,7 @@ def get_paths(devices: dict[str, list[str]], devices_depth_order: list[str], sta
 
     paths: defaultdict[str, int] = defaultdict(int)
     paths[start_name] = 1
-    for visiting_name in devices_depth_order[devices_depth_order.index(start_name):]:
+    for visiting_name in devices_depth_order[devices_depth_order.index(start_name) :]:
         visiting_next = devices[visiting_name]
         if visiting_name == end_name:
             return paths[end_name]
@@ -43,6 +46,7 @@ def get_paths(devices: dict[str, list[str]], devices_depth_order: list[str], sta
 
     # Shouldn't reach this point - we should always pass end_name as we iterate over devices_depth_order
     assert False
+
 
 def part1(ll: list[str]) -> str:
     START_NAME = "you"
@@ -56,6 +60,7 @@ def part1(ll: list[str]) -> str:
     paths = get_paths(devices, devices_depth_order, START_NAME, END_NAME)
 
     return str(paths)
+
 
 def part2(ll: list[str]) -> str:
     START_NAME = "svr"

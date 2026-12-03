@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import Iterable, Self
 from utils import get_numbers, exit_not_implemented
 
+
 @dataclass
 class Map:
     ranges: list[tuple[int, int, int]]
@@ -24,6 +25,7 @@ class Map:
     def __repr__(self) -> str:
         return f"Map({self.ranges})"
 
+
 def get_map_strings(ll: list[str]) -> Iterable[list[str]]:
     ret: list[str] = []
     for l in ll:
@@ -35,10 +37,12 @@ def get_map_strings(ll: list[str]) -> Iterable[list[str]]:
             ret.append(l)
     yield ret
 
+
 def apply_maps(maps: list[Map], x: int) -> int:
     for m in maps:
         x = m.apply(x)
     return x
+
 
 def part1(ll: list[str]) -> str:
     seeds = get_numbers(ll[0])
@@ -46,6 +50,7 @@ def part1(ll: list[str]) -> str:
     maps = [Map.from_map_string(s) for s in (get_map_strings(ll[2:]))]
     # print(maps)
     return str(min([apply_maps(maps, s) for s in seeds]))
+
 
 def part2(ll: list[str]) -> str:
     exit_not_implemented()

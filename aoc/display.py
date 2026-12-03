@@ -31,7 +31,7 @@ def print_year_results(year: int, results, order: Order, console: Console) -> No
 
     part1s = [result.parts[1] for result in results if result.parts.get(1, None) is not None]
     part2s = [result.parts[2] for result in results if result.parts.get(2, None) is not None]
-    table = Table(title=f"{year} Results" , row_styles=["", "on grey23"])
+    table = Table(title=f"{year} Results", row_styles=["", "on grey23"])
     table.add_column("Day", style="bold")
     table.add_column("Implementation", header_style="bold")
     if part1s:
@@ -45,7 +45,9 @@ def print_year_results(year: int, results, order: Order, console: Console) -> No
     for result in results:
         part1 = result.parts.get(1, None)
         part2 = result.parts.get(2, None)
-        if (part1 == None or part1.result == Result.NOT_IMPLEMENTED) and (part2 == None or part2.result == Result.NOT_IMPLEMENTED):
+        if (part1 == None or part1.result == Result.NOT_IMPLEMENTED) and (
+            part2 == None or part2.result == Result.NOT_IMPLEMENTED
+        ):
             continue
         row = [f"Day {result.day}"]
         row.append(f"{result.implementation.display_name}")
@@ -63,12 +65,26 @@ def print_year_results(year: int, results, order: Order, console: Console) -> No
         table.add_section()
         total_row = ["TOTAL", ""]
         if part1s:
-            total_row.append(f"[bold green]COMPLETE" if all(result.result == Result.SUCCESS for result in part1s) else f"[bold blue]INCOMPLETE")
-            total_row.append(f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part1s if result.execution_time_micro_seconds is not None]))}")
+            total_row.append(
+                f"[bold green]COMPLETE"
+                if all(result.result == Result.SUCCESS for result in part1s)
+                else f"[bold blue]INCOMPLETE"
+            )
+            total_row.append(
+                f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part1s if result.execution_time_micro_seconds is not None]))}"
+            )
         if part2s:
-            total_row.append(f"[bold green]COMPLETE" if all(result.result == Result.SUCCESS for result in part2s) else f"[bold blue]INCOMPLETE")
-            total_row.append(f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part2s if result.execution_time_micro_seconds is not None]))}")
-        total_row.append(f"[italic green]{format_execution_time(sum([result.total_execution_time for result in results if result.total_execution_time is not None]))}")
+            total_row.append(
+                f"[bold green]COMPLETE"
+                if all(result.result == Result.SUCCESS for result in part2s)
+                else f"[bold blue]INCOMPLETE"
+            )
+            total_row.append(
+                f"[italic green]{format_execution_time(sum([result.execution_time_micro_seconds for result in part2s if result.execution_time_micro_seconds is not None]))}"
+            )
+        total_row.append(
+            f"[italic green]{format_execution_time(sum([result.total_execution_time for result in results if result.total_execution_time is not None]))}"
+        )
         table.add_row(*total_row)
 
         console.print(table)
@@ -80,7 +96,14 @@ def print_table_results(results, order: Order) -> None:
         print_year_results(year, year_results, order, console)
 
     total_time = sum([result.total_execution_time for result in results if result.total_execution_time is not None])
-    total_stars = len([1 for day_result in results for part_result in day_result.parts.values() if part_result.result == Result.SUCCESS])
+    total_stars = len(
+        [
+            1
+            for day_result in results
+            for part_result in day_result.parts.values()
+            if part_result.result == Result.SUCCESS
+        ]
+    )
     console.print(f"Total stars: {total_stars} ⭐️, Total time: {format_execution_time(total_time)}", highlight=False)
 
 
@@ -91,7 +114,9 @@ def get_day_cell(day_result) -> Text:
     part_results = [day_result.parts.get(part_num) for part_num in PARTS]
     successes = sum(1 for part in part_results if part and part.result == Result.SUCCESS)
     failures = any(part and part.result == Result.FAILURE for part in part_results)
-    not_implemented = part_results and all(part and part.result == Result.NOT_IMPLEMENTED for part in part_results if part)
+    not_implemented = part_results and all(
+        part and part.result == Result.NOT_IMPLEMENTED for part in part_results if part
+    )
 
     if successes == len([part for part in part_results if part]) and successes > 0:
         return Text("*", style="gold1 bold")
@@ -118,11 +143,13 @@ def build_year_panel(year: int, results) -> Panel:
         assert False, "Unsupported number of days for grid display"
     grid = Table.grid(padding=(0, 1))
     for start in range(0, len(cells), width):
-        grid.add_row(*cells[start:start + width])
+        grid.add_row(*cells[start : start + width])
 
     year_time = aggregate_total_time(results)
     total_time_str = format_execution_time(year_time) if year_time is not None else "[TBD]"
-    year_stars = sum(1 for day_result in results for part_result in day_result.parts.values() if part_result.result == Result.SUCCESS)
+    year_stars = sum(
+        1 for day_result in results for part_result in day_result.parts.values() if part_result.result == Result.SUCCESS
+    )
 
     stars_txt = Text(f"Stars: {year_stars}/{len(results) * 2}", style="grey85")
     time_txt = Text(f"Time: {total_time_str}", style="grey85")
@@ -157,7 +184,14 @@ def print_grid_results(results) -> None:
 
     overall_time = aggregate_total_time(results)
     overall_time_str = format_execution_time(overall_time) if overall_time is not None else "[TBD]"
-    total_stars = len([1 for day_result in results for part_result in day_result.parts.values() if part_result.result == Result.SUCCESS])
+    total_stars = len(
+        [
+            1
+            for day_result in results
+            for part_result in day_result.parts.values()
+            if part_result.result == Result.SUCCESS
+        ]
+    )
     console.print(f"Total stars: {total_stars} ⭐️, Total time: {overall_time_str}", highlight=False)
 
 

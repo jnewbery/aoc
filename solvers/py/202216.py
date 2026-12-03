@@ -8,6 +8,7 @@ from typing import Generator
 _INF = 100  # May as well be infinity for distances in this graph
 _STARTING_VALVE = "AA"
 
+
 def _visualize_valves(valves: dict[str, int], tunnels: dict[str, dict[str, int]]) -> None:
     output_path = Path(__file__).parent / "plots" / "202216_valves.png"
     G = nx.Graph()
@@ -27,25 +28,39 @@ def _visualize_valves(valves: dict[str, int], tunnels: dict[str, dict[str, int]]
 
     plt.figure(figsize=(12, 8))
     node_colors = [G.nodes[n].get("color", "lightblue") for n in G.nodes()]
-    nx.draw(G, pos, with_labels=True, node_color=node_colors, node_size=50, font_size=5, font_weight="bold", edge_color="gray")
+    nx.draw(
+        G,
+        pos,
+        with_labels=True,
+        node_color=node_colors,
+        node_size=50,
+        font_size=5,
+        font_weight="bold",
+        edge_color="gray",
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(output_path, dpi=220)
     plt.close()
 
+
 def _print_distances(distances: dict[str, dict[str, int]]) -> None:
     import numpy as np
+
     mat = np.array([[distances[i][j] for j in distances] for i in distances])
     np.set_printoptions(linewidth=200, suppress=True)
     print([i for i in distances.keys()])
     print(mat)
 
-def _dfs(from_valve: str,
-         path: list[tuple[str, int]],
-         candidates: set[str],
-         distance_left: int,
-         distances: dict[str, dict[str, int]],
-         weights: dict[str, int]) -> Generator[list[tuple[str, int]], None, None]:
+
+def _dfs(
+    from_valve: str,
+    path: list[tuple[str, int]],
+    candidates: set[str],
+    distance_left: int,
+    distances: dict[str, dict[str, int]],
+    weights: dict[str, int],
+) -> Generator[list[tuple[str, int]], None, None]:
     # print(from_valve, path, candidates, distance_left)
     # TODO: pruning to avoid exploring bad branches
     reachable = {c for c in candidates if distances[from_valve][c] + 1 < distance_left and c != from_valve}
@@ -54,12 +69,15 @@ def _dfs(from_valve: str,
         return
     for candidate in reachable:
         step_distance = distances[from_valve][candidate] + 1
-        yield from _dfs(from_valve=candidate,
-                        path=path + [(candidate, distance_left - step_distance)],
-                        candidates=reachable,
-                        distance_left=distance_left - step_distance,
-                        distances=distances,
-                        weights=weights)
+        yield from _dfs(
+            from_valve=candidate,
+            path=path + [(candidate, distance_left - step_distance)],
+            candidates=reachable,
+            distance_left=distance_left - step_distance,
+            distances=distances,
+            weights=weights,
+        )
+
 
 def _get_graph(ll: list[str]) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
     valves: dict[str, int] = {}
@@ -97,8 +115,9 @@ def _get_graph(ll: list[str]) -> tuple[dict[str, int], dict[str, dict[str, int]]
     # print(f"Simplified number of valves: {len(valves)}, edges: {sum(len(v) for v in tunnels.values()) // 2}")
     return valves, tunnels
 
+
 def _get_distances(valves: dict[str, int], tunnels: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
-    """ Use Floyd–Warshall to find shortest paths between all pairs of valves """
+    """Use Floyd–Warshall to find shortest paths between all pairs of valves"""
     # Initialize distances with neighbours
     distances: defaultdict[str, dict[str, int]] = defaultdict(dict)
     for from_valve, to_valve in product(valves.keys(), valves.keys()):
@@ -119,6 +138,7 @@ def _get_distances(valves: dict[str, int], tunnels: dict[str, dict[str, int]]) -
 
     return distances
 
+
 def part1(ll: list[str], args=None) -> str:
     MINUTES = 30
     valves, tunnels = _get_graph(ll)
@@ -137,6 +157,7 @@ def part1(ll: list[str], args=None) -> str:
 
     return str(max_score)
 
+
 def part2(ll: list[str], args=None) -> str:
     MINUTES = 26
     valves, tunnels = _get_graph(ll)
@@ -144,7 +165,7 @@ def part2(ll: list[str], args=None) -> str:
     valve_names = sorted(valves.keys())
 
     def nodes_key(nodes: set[str]) -> int:
-        """ Create a unique key for a set of nodes """
+        """Create a unique key for a set of nodes"""
         key = 0
         for name in valve_names:
             key = (key << 1) | (1 if name in nodes else 0)

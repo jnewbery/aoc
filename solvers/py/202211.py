@@ -1,6 +1,7 @@
 from functools import reduce, partial
 import operator
 
+
 class Monkey:
     def __init__(self, items, operation, test_divisor, true_to, false_to):
         self.items = items
@@ -18,13 +19,13 @@ def get_monkeys(ll):
     monkeys = []
     while ll:
         ll.pop(0)  # Monkey index
-        items = [int(i) for i in ll.pop(0).split(": ")[1].split(',')]
+        items = [int(i) for i in ll.pop(0).split(": ")[1].split(",")]
         operation_str = ll.pop(0).split(": new = ")[1]
         if operation_str == "old * old":
             operation = partial(pow, exp=2)
-        elif operation_str[0:5] == 'old +':
+        elif operation_str[0:5] == "old +":
             operation = partial(operator.add, int(operation_str[6:]))
-        elif operation_str[0:5] == 'old *':
+        elif operation_str[0:5] == "old *":
             operation = partial(operator.mul, int(operation_str[6:]))
         else:
             assert False, operation_str
@@ -38,6 +39,7 @@ def get_monkeys(ll):
 
     return monkeys
 
+
 def monkey_round(monkeys, worry_operation):
     for monkey in monkeys:
         while monkey.items:
@@ -48,6 +50,7 @@ def monkey_round(monkeys, worry_operation):
             to_monkey = monkey.true_to if (new % monkey.test_divisor) == 0 else monkey.false_to
             monkeys[to_monkey].items.append(new)
 
+
 def part1(ll: list[str]) -> str:
     monkeys = get_monkeys(ll)
     for _ in range(20):
@@ -56,6 +59,7 @@ def part1(ll: list[str]) -> str:
     inspections = sorted([m.inspections for m in monkeys])
 
     return inspections[-2] * inspections[-1]
+
 
 def part2(ll: list[str]) -> str:
     monkeys = get_monkeys(ll)
