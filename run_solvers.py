@@ -120,6 +120,17 @@ def get_implementation(implementation: Implementation, year: int, day: int) -> I
         return implementation
     return get_manifest().get((year, day), Implementation.NONE)
 
+def build_solvers(implementations: set[Implementation]) -> None:
+    """Run solvers/<lang>/build.sh for each implementation that has one. Exit if a build fails."""
+    for implementation in sorted(implementations - {Implementation.NONE}, key=lambda i: i.value):
+        build_script = Path(__file__).resolve().parent / "solvers" / implementation.value / "build.sh"
+        if not build_script.exists():
+            continue
+        print(f"Building {implementation.display_name} solvers...", flush=True)
+        if run([build_script]).returncode != 0:
+            print(f"{implementation.display_name} build failed")
+            sys.exit(1)
+
 def get_result_filename(day_execution: DayExecution, part: int) -> Path:
     suffix = "t" if day_execution.test else ""
     return RESULTS_DIR / f"{day_execution.year}{day_execution.day:02}{part}{suffix}.json"
@@ -238,8 +249,8 @@ def main():
     parts = [int(args.puzzles[6])] if len(args.puzzles) == 7 else PARTS
 
     if args.build:
-        print("Building solutions...")
-        run(["just", "build"])
+        implementations = {get_implementation(args.implementation, int(d[:4]), int(d[4:6])) for d in days}
+        build_solvers(implementations)
     results = run_solvers(args.implementation, days, parts, args.test, args.iterations, args.progress)
     save_results(results)
 

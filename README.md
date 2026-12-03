@@ -27,6 +27,10 @@ Where `YYYYDDP` is the puzzle identifier. Any prefix is acceptable, eg
 both parts of day 1 of 2019. The `-i` flag can be used to specify the
 implementation to run, and the `-t` flag can be used to run the tests.
 
+Before running, the solvers for each language used are built by running
+`solvers/<lang>/build.sh` (for languages that have one). If a build fails,
+nothing is run. Pass `--no-build` to skip this step.
+
 To print previously saved results from `results/*.json`, run:
 
 ```sh

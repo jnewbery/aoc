@@ -1,5 +1,0 @@
-build:
-  dune build
-
-run +argv:
-  @./run.sh {{argv}}

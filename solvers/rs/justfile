@@ -1,5 +1,0 @@
-build:
-    cargo build --release
-
-run +argv:
-  @./run.sh {{argv}}

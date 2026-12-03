@@ -5,11 +5,11 @@ Python solvers for advent of code puzzles.
 To run a solver for a particular day, run:
 
 ```sh
-just run <YYYYDDP>
+./run.sh <YYYYDDP>
 ```
 
 To see all options, pass `-h` as an argument:
 
 ```sh
-just run -h
+./run.sh -h
 ```

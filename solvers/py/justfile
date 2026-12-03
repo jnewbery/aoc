@@ -1,2 +1,0 @@
-run +argv:
-  @./run.sh {{argv}}

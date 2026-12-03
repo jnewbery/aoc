@@ -5,10 +5,8 @@ Ocaml solvers for advent of code puzzles.
 To build the solutions, run:
 
 ```sh
-just build
+./build.sh
 ```
-
-(or `just`).
 
 ### Requirements
 
@@ -21,8 +19,6 @@ just build
     ```
 - [`ppx_blob`](https://opam.ocaml.org/packages/ppx_blob/)
   - `opam install ppx_blob`
-- [Just](https://github.com/casey/just)
-  - `brew install just` on macOS
 
 Cargo will install other dependencies as needed.
 
@@ -31,11 +27,11 @@ Cargo will install other dependencies as needed.
 To run a solver for a particular day, run:
 
 ```sh
-just run <YYYYDDP>
+./run.sh <YYYYDDP>
 ```
 
 To see all options, pass `-h` as an argument:
 
 ```sh
-just run -h
+./run.sh -h
 ```
