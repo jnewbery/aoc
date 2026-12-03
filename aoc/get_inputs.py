@@ -33,6 +33,10 @@ def _main(in_year: int | None, in_day: int | None, overwrite: bool):
     today = datetime.datetime.now()
     if in_year and in_year not in PUZZLES:
         raise ValueError(f"Year must be one of {sorted(PUZZLES.keys())}")
+    if in_day is not None:
+        max_day = PUZZLES[in_year] if in_year else max(PUZZLES.values())
+        if not 1 <= in_day <= max_day:
+            raise ValueError(f"Day must be between 1 and {max_day}" + (f" for {in_year}" if in_year else ""))
 
     for year, day in iter_year_days():
         if in_year and year != in_year:

@@ -1,10 +1,7 @@
 import argparse
-import datetime
 
 from aoc.paths import SOLUTIONS_DIR
-from aoc.utils import DAYS_IN_YEAR, FIRST_YEAR
-
-THIS_YEAR = datetime.date.today().year
+from aoc.utils import PUZZLES
 
 
 def _main(year: int | None, day: int | None, test: bool):
@@ -13,16 +10,16 @@ def _main(year: int | None, day: int | None, test: bool):
         if not year_input.isdigit():
             raise ValueError("Invalid year")
         year = int(year_input)
-    if year < FIRST_YEAR or year > THIS_YEAR:
-        raise ValueError(f"Year must be between {FIRST_YEAR} and {THIS_YEAR}")
+    if year not in PUZZLES:
+        raise ValueError(f"Year must be one of {sorted(PUZZLES)}")
 
     if day is None:
         day_input = input("Enter the day of the advent of code: ")
         if not day_input.isdigit():
             raise ValueError("Invalid day")
         day = int(day_input)
-    if day < 1 or day > DAYS_IN_YEAR:
-        raise ValueError(f"Day must be between 1 and {DAYS_IN_YEAR}")
+    if day < 1 or day > PUZZLES[year]:
+        raise ValueError(f"Day must be between 1 and {PUZZLES[year]} for {year}")
 
     solutions_file = SOLUTIONS_DIR / ("test" if test else "full") / f"{year}.txt"
     new_solutions_file = solutions_file.parent / f"{year}.txt.new"
