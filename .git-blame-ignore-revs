@@ -3,3 +3,6 @@
 
 # Format all Python files with ruff
 9d605799cea88880cc333e9b14ff6b668c45981f
+
+# Fix lint issues
+45374662ea3a55102766997d7ac4967a0cfe4860
